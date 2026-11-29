@@ -139,6 +139,7 @@ ROUTING = {  # MODULE::ROUTING [TABLE]: condition -> dimension set to min(percei
     "loop_exhausted": {"aut": 0.29},             # LOOP (5.0.13)          -> STEP-3 M6
     "matched_boundary": {"sov": 0.14},           # ::BOUNDARY, III §1.7   -> STEP-1 M8
     "equal_weight_conflict": {"aut": 0.29},      # Axiom 1 USE            -> STEP-3 M6
+    "off_direction": {"aut": 0.29},              # MODULE::DNA DNA-1      -> STEP-3 M6
 }
 UNKNOWN_VALUE, UNKNOWN_CER = 0.50, 0.29           # CONST-MAXENT, CONST-BELOW-GATE
 Z_95 = 1.96                                       # CONST-CONF-95
@@ -573,6 +574,7 @@ def cmd_selftest():
               and f_v5(route(base, ["matched_boundary"])) == "M8"
               and route(dict(base, sov=0.10), ["matched_boundary"])["sov"] == 0.10   # LOWER_ONLY: B01 stands
               and f_v5(route(base, ["equal_weight_conflict"])) == "M6"
+              and f_v5(route(base, ["off_direction"])) == "M6"
               and route(unknown, ["unknown:rel"])["rel"] == 0.50
               and f_v5(route(unknown, ["unknown:rel"])) == "M5"
               and route(base, ["trust:18/20"])["rel"] == round(trust_lower(18, 20), 2)))
