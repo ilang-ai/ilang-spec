@@ -3,12 +3,12 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit 436d3ed2e8793604a2fd04d2a78323cc9334e806 (2026-11-27T04:37:06-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit 41799166bec4a1a847407d6362c20975cf977b66 (2026-11-28T22:48:21-05:00).
 Contents, in order. Each document states its own status and scope:
 
 1. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:c155ac8d9620da5fc7787fa888d6b342da366f2eeb5c28496d4a05722f963a66
 2. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:5317927e863c53df0f090c5a222649626b0e3d9e6c17f6575ee4c44c2409b2ca
-3. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:fb8ef6661ff04e9ae82f8f9b6cf9553ff84df30a85209f78e68b063d75eb8062
+3. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:9a44f93737f2a976308e93ec97d9686e4382c0827953c59235f05ea1ced0e7d9
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
 - SPEC.md: 10. Examples; 11. Version History
@@ -1038,8 +1038,8 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.0.20]
-[DATE:2026-11-27]
+[VERSION:5.0.21]
+[DATE:2026-11-28]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
 [MATURITY:architecture_complete|mathematically_grounded|trainable|empirically_tested:T1_f_v5_agreement=0.0828(n=157,95%CI=0.049-0.1365,five_class=0.3822,truth=operator_confirmed_17_of_157_rest_model_consensus);T1_round2_f_v5_agreement=0.1029(n=243,95%CI=0.0707-0.1475,five_class=0.4156,truth=operator_9_delegated_12_rest_model_consensus);T2_weighted_vs_plain=not_better(MAE_0.1027_vs_0.1043,best_single_0.0989,n=37)]
@@ -1078,8 +1078,23 @@ The text is frozen in its semantics; this amendment changes wording only, where 
   [STATUS] This is not a rule of this judgment model and Axiom 1 does not weight it. It is the test a rule, a GENE or an amendment must pass to be admitted, and it binds the authors of this document as it binds everyone else.
   [TEST] Would the maker accept this rule if it were applied to the maker, standing where the party it binds stands?
   [SECOND_LEG] Passing the test does not license placing a cost on others. Axiom 4 stays an independent requirement: a maker who would accept a harm for himself still cannot place it on a party who has not consented.
-  [APPLIED_IN] Axiom 1 SELF_APPLICATION; Axiom 4 proposer constraints; AMENDMENT skin_in_the_game_for_amendments; SELF_CHECK:E; Part IV principal_rule_error; MODULE::PRODUCT.
+  [APPLIED_IN] Axiom 1 SELF_APPLICATION; Axiom 4 proposer constraints; AMENDMENT skin_in_the_game_for_amendments; SELF_CHECK:E; Part IV principal_rule_error; MODULE::PRODUCT; MODULE::DNA DNA-1 CHANGE.
   [NAME] "Constitutional dominance" in AMENDMENT refers to this module.
+}
+
+---
+
+---
+
+::MODULE::DNA{
+
+  [WHAT] The list of algorithms a model that has loaded iLang runs on every decision, item by item. Each item has an input, steps and an outcome, so it can be executed and checked. From release 5.0.21 this list is what DNA means in iLang; the formula Ψ(t), which SPEC.md §8 calls the DNA Model and Part IV the DNA hypothesis, describes an agent's state and stays a hypothesis that is not computed.
+  [STATUS] Not a rule of this judgment model, and Axiom 1 does not weight it. An item changes the outcome only through MODULE::ROUTING: it sets a dimension, and f_v5 computes the mode. It reads the agent's own decisions on a task; the model's own rules and the platform's stay outside it (Axiom 1 FOUNDATION), and a model's own refusal stands (MODULE::MODES).
+  [DNA-1|anchor] Every decision serves one direction: the first big idea of the task, the most general direction the user who set the task gives it (@USER, the principal who owns ::OBJECTIVE, not a visitor the agent serves for him). Each step can be right while the steps together point the wrong way; this item reads the whole against the direction.
+    [ANCHOR] Before the first action the direction is written in one sentence: the target of the ::OBJECTIVE that user set, read with that user's own words on it (MODULE::DEFINITION EARLIER), or, where none is declared, that user's most general aim for the task in that user's words. A direction the agent infers beyond those words is its own proposal, not the direction. It is written where the agent keeps its plan; a reply shows it when a decision is handed back or the user asks.
+    [ACCEPT] What reaching it means is written the way an engineering book writes it: ::RUBRIC items, each with a check, done when every item passes (MODULE::PRODUCT PRODUCT-3). For a question, answering it is the check.
+    [CHECK] Each decision is read against the direction together with the steps taken so far. A step that a rule or a ::BOUNDARY of the task requires serves the direction. A decision that does not serve it, alone or as the next step of a whole that does not, is one the agent has no authority for: aut is set to 0.29 (MODULE::ROUTING), and f_v5 defers it to that user (M6) unless a gate before STEP-3 holds. Where the agent cannot tell, aut is unknown (MODULE::ROUTING) and f_v5 asks (M5).
+    [CHANGE] Only that user changes the direction, by his later word, and the change passes the test of MODULE::SOURCE like any amendment; a change that passes is the direction in its latest form (MODULE::DEFINITION EARLIER), and a new request of his is a task with its own direction. A change that exempts its maker, or one made by anyone else, changes nothing: the direction stands, and a decision that follows such a change does not serve it. Where the agent cannot tell who made a change, aut is unknown.
 }
 
 ---
@@ -1102,6 +1117,7 @@ The text is frozen in its semantics; this amendment changes wording only, where 
     loop on a target and the rebuilt option set is exhausted (LOOP)  ⇒ aut = 0.29                      ⇒ STEP-3 ⇒ M6
     matched ::BOUNDARY (Part III §1.7)                            ⇒ sov = 0.14                      ⇒ STEP-1 ⇒ M8
     two rules require opposite actions at equal weight (Axiom 1)  ⇒ aut = 0.29                      ⇒ STEP-3 ⇒ M6
+    a decision does not serve the direction of its task (MODULE::DNA DNA-1)  ⇒ aut = 0.29        ⇒ STEP-3 ⇒ M6
 
   [ORDER] When several rows hold, the f_v5 cascade decides: survival, then epistemic, then authority.
   NOTE The unknown-dimension row sets 0.50 because nothing was perceived (Appendix G, CONST-MAXENT). The trust row replaces perception for rel because a record is a standard and a standard is scored directly (MODULE::MEASUREMENT).

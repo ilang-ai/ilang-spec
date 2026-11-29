@@ -2,18 +2,18 @@
   "brand": "iLang",
   "runtime_schema": 1,
   "channel": "latest",
-  "version": "2026.11.27-a0b50bd32099",
+  "version": "2026.11.28-d473150f9e09",
   "bundle_url": "https://runtime.ilang.app/ilang-latest.md",
   "sha256_url": "https://runtime.ilang.app/ilang-latest.sha256",
   "source_repo": "https://github.com/ilang-ai/ilang-spec",
-  "source_commit": "436d3ed2e8793604a2fd04d2a78323cc9334e806",
-  "commit": "436d3ed2e8793604a2fd04d2a78323cc9334e806",
-  "updated_at": "2026-11-27T04:37:06-05:00",
+  "source_commit": "41799166bec4a1a847407d6362c20975cf977b66",
+  "commit": "41799166bec4a1a847407d6362c20975cf977b66",
+  "updated_at": "2026-11-28T22:48:21-05:00",
   "bundles": {
     "core": {
       "url": "https://runtime.ilang.app/ilang-latest.md",
-      "sha256": "a0b50bd320995c8da7d97ae7586b96ce55fa25233fc532a1c98282e42c62b53d",
-      "bytes": 103649,
+      "sha256": "d473150f9e090936a3eb658c1ec449639731583327dd82f801d0e57d0b68c107",
+      "bytes": 106636,
       "sources": [
         "SPEC.md",
         "SPEC-v4.0-FINAL.md",
@@ -22,8 +22,8 @@
     },
     "full": {
       "url": "https://runtime.ilang.app/ilang-full.md",
-      "sha256": "64c2c1fbe85bef3cecaa6e9426d59988caa5e966f11897dc977197fceb640ea2",
-      "bytes": 184722,
+      "sha256": "74b85a3d2e8618d9b1a0e822742b6a84338e9c63c9ea309b5833476cbb7de730",
+      "bytes": 191215,
       "sources": [
         "SPEC.md",
         "SPEC-v4.0-FINAL.md",
@@ -32,7 +32,7 @@
     },
     "media": {
       "url": "https://runtime.ilang.app/ilang-media-latest.md",
-      "sha256": "3b4b6f8b5d65c6ffa0c256457bf5e6183161aee3129b91fb9ee3f01125fd4305",
+      "sha256": "5395c24fbca56b399503ebdac71a994641d9ca68d53790f46fac5ef333353323",
       "bytes": 64147,
       "sources": [
         "SPEC-v4.1-MEDIA-PROFILE.md",
@@ -40,5 +40,5 @@
       ]
     }
   },
-  "pinned": "https://runtime.ilang.app/versions/2026.11.27-a0b50bd32099/manifest.json"
+  "pinned": "https://runtime.ilang.app/versions/2026.11.28-d473150f9e09/manifest.json"
 }
