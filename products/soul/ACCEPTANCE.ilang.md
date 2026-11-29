@@ -20,6 +20,8 @@
 
 ::EVIDENCE{id:e7|deliverable:A7_of_SOUL_2.0|kind:manual_check|ref:work/ilang-soul-v2.0-2026-10-29/claude-convergence-report-v1.0-2026-10-29.json|verified_by:@SUN|result:pass|date:2026-10-29}
 ::EVIDENCE{id:e8|deliverable:A8_of_SOUL_2.0|kind:manual_check|ref:the_owner_s_own_sessions_before_publication_2026-10-29|verified_by:@SUN|result:pass|date:2026-10-29}
+::EVIDENCE{id:e9|deliverable:A7|kind:manual_check|ref:the_owner_s_acceptance_of_SOUL_2.1_in_chat_2026-11-29|verified_by:@SUN|result:pass|date:2026-11-29}
+::EVIDENCE{id:e10|deliverable:A8|kind:manual_check|ref:the_owner_s_acceptance_of_SOUL_2.1_in_chat_2026-11-29|verified_by:@SUN|result:pass|date:2026-11-29}
 
 ::FALLBACK{A6_before_the_site_publishes_the_file⇒unknown_not_fail|codec_clone_blocked⇒run_A2_with_--codec_pointing_at_a_local_checkout_of_iml-protocol_at_the_pinned_commit}
 

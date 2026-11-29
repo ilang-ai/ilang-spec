@@ -18,6 +18,9 @@
 ::RUBRIC{B6: given a tutorial, an agent running the Source Book delivers a BOOK.md that passes the book's own items A1 and A2, with the one-line score at the end, as the owner's four sample runs did|check:human}
 ::RUBRIC{B7: no key, price, link or earning claim of a tutorial reaches a produced book, as the owner's four sample runs showed|check:human}
 
+::EVIDENCE{id:e6|deliverable:B6|kind:manual_check|ref:the_owner_s_acceptance_of_Source_Book_2.10_in_chat_2026-11-29|verified_by:@SUN|result:pass|date:2026-11-29}
+::EVIDENCE{id:e7|deliverable:B7|kind:manual_check|ref:the_owner_s_acceptance_of_Source_Book_2.10_in_chat_2026-11-29|verified_by:@SUN|result:pass|date:2026-11-29}
+
 ::FALLBACK{B5_before_the_site_publishes_the_file⇒unknown_not_fail|codec_clone_blocked⇒run_B2_with_--codec_pointing_at_a_local_checkout_of_iml-protocol_at_the_pinned_commit}
 
 [READ:@SRC|path=products/source-book/ACCEPTANCE.ilang.md]=>[CHEK|whr=each_item]=>[LOG]=>[Ω]
