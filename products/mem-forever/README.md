@@ -22,10 +22,10 @@ Line numbers are those of [MEM-FOREVER.ilang.md](MEM-FOREVER.ilang.md).
 | Line | Begins | What it makes the AI do |
 |---|---|---|
 | 1 | `::ILANG::v5.0` | The opening marker: what follows is an iLang document, protocol version 5.0. |
-| 2 | `[TYPE:memory_layer]…` | The header: a memory-layer document named ILANG-MEM-FOREVER, version 3.3, dated 2026-11-29, written in English. |
+| 2 | `[TYPE:memory_layer]…` | The header: a memory-layer document named ILANG-MEM-FOREVER, version 3.3, dated 2026-11-30, written in English. |
 | 3 | `[FROM:@ai_chuhai]…` | The second header: from the author, @ai_chuhai, to the AI agent that loads it; the status is active. |
 | 4 | `::STATE{@OWNER…` | Who the owner is: the person whose memory this is; "I" in the chat means the owner. |
-| 5 | `::STATE{@BRAIN…` | What the brain is: a private Git repository the owner holds, made from the Mem-Forever template, release 3.3.1 under the DOI above, implementing MODULE::MEMORY; its paradigm: the keys derive the tasks. |
+| 5 | `::STATE{@BRAIN…` | What the brain is: a private Git repository the owner holds, made from the Mem-Forever template, release 3.3.2 under the DOI above, implementing MODULE::MEMORY; its paradigm: the keys derive the tasks. |
 | 6 | `::STATE{@LAYOUT…` | Where everything lives: BRAIN.md is the entry, env/ledger.env the ledger, handoff/CURRENT.md the hand-off, soul/ the profiles and the owner's words, memory/MEMORY.md the index, memory/*.md one file per memory, log/ the owner's turns, rules/GRAMMAR-CARD.md the notation card, tools/brain.py the tool. |
 | 7 | `::GENE{mem-forever…` | The genes of the memory layer, version 3.3, on iLang v5.0: the traits and the anti-patterns that follow. |
 | 8 | `T:this_repo_is_the_owner's_memory` | This repository is the owner's memory, and nothing else. |
