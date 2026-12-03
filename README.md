@@ -43,15 +43,15 @@ Everything below is for AI, developers, researchers and anyone auditing the prot
 - **Creator:** [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082) (Max, @SUN)
 - **Company:** iLang Inc.
 - **Community:** [r/iLang](https://www.reddit.com/r/iLang/) on Reddit
-- **Machine layer (experimental):** [ilang-ai/iml-protocol](https://github.com/ilang-ai/iml-protocol), IML (I-Lang Machine Layer), a machine form of v4.x documents, operation chains and declarations, with fixed-width codes derived from this canon. Experimental; not part of the canon.
+- **Machine layer:** [ilang-ai/iml-protocol](https://github.com/ilang-ai/iml-protocol), IML (I-Lang Machine Layer), a machine form of v4.x documents, operation chains and declarations, with fixed-width codes derived from this canon. IML 0.6 is the current stable version (stable since 2026-09-29); not part of the canon.
 
-**Current stable: [v4.0 Final](SPEC-v4.0-FINAL.md)** (execution semantics) | **Latest: [v5.0](SPEC-v5.0.md)** (released as 5.0.0 on 2026-09-29: the judgment layer) | [v3.0 Final](SPEC.md) (communication) | [v4.1 Media Profile](SPEC-v4.1-MEDIA-PROFILE.md) (September 2026, expression layer — image, video and audio vocabulary on the v4 stable line) | [v4.2 Media Regions and Image Layers](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) (September 2026, expression layer — regions, masks and image layers on the v4 stable line)
+**Current stable: [v4.0 Final](SPEC-v4.0-FINAL.md)** (execution semantics) | **Latest: [v5.0](SPEC-v5.0.md)** (the judgment layer; released as 5.0.0 on 2026-09-29 and revised since: the current release is the first row of the version table below and the version in CITATION.cff) | [v3.0 Final](SPEC.md) (communication) | [v4.1 Media Profile](SPEC-v4.1-MEDIA-PROFILE.md) (September 2026, expression layer — image, video and audio vocabulary on the v4 stable line) | [v4.2 Media Regions and Image Layers](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) (September 2026, expression layer — regions, masks and image layers on the v4 stable line)
 
 iLang is the AI-native communication protocol. It reduces semantic loss between human intent and machine execution. iLang is the first protocol to formally map Greek mathematical symbols (Σ, Δ, φ, λ, Ω, ∇, μ, Π, ψ, ξ, ζ, θ, ∂) as primitive verbs for AI-to-AI communication, and the first to define a computable vector space for AI judgment (11 dimensions, 4 axioms, fuzzy-mathematical foundation). Built from symbols already inside every LLM's training data (brackets, pipes, arrows, key-value pairs), iLang has been tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM (results on ilang.ai/benchmark/, May 2026).
 
 **v3.0** defines communication format — how to talk to AI.
 **v4.0** defines execution semantics — how AI thinks, acts, verifies, and stops.
-**v5.0** defines judgment — how AI evaluates, decides, and adapts. (Released as 5.0.0 on 2026-09-29)
+**v5.0** defines judgment — how AI evaluates, decides, and adapts. (Released as 5.0.0 on 2026-09-29; revised since, see the version table)
 
 **Naming.** The protocol is written iLang. Earlier documents, including earlier editions of this specification, write I-Lang, also in the header `[PROTOCOL:I-Lang|v=…]`. Both spellings name the same protocol.
 
@@ -163,7 +163,7 @@ Model-assisted adversarial review: structural completeness 0.992.
 | [SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) | **v4.2** — media regions (pts, bnd, vtx, msk body keys), masks and image layers on the v4 stable line, expression layer |
 | [PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md](PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md) | Adopted proposal (2026-09-18, by v4.2), kept as the dated record — region, mask and layer operations |
 | [SEED_COMPLETE.md](SEED_COMPLETE.md) | The book in symbols, written for models to read (narrative edition). Not normative: where it and the SPEC files differ, the SPEC files govern |
-| [SPEC-v5.0.md](SPEC-v5.0.md) | **v5.0** — judgment layer, merged spec: Parts I–IV (latest, released as 5.0.0) |
+| [SPEC-v5.0.md](SPEC-v5.0.md) | **v5.0** — judgment layer, merged spec: Parts I–IV (latest; released as 5.0.0 and revised since, see the version table) |
 | [SPEC-v4.0-FINAL.md](SPEC-v4.0-FINAL.md) | v4.0 Final — execution semantics (current stable) |
 | [SPEC.md](SPEC.md) | v3.0 Final — communication format (stable, unchanged) |
 | [archive/SPEC-v5.0-PATCH-1.md](archive/SPEC-v5.0-PATCH-1.md) | v5.0 PATCH-1 — trainable judgment layer (merged into v5.0 Pre) |
