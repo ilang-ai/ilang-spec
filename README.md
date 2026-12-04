@@ -112,6 +112,7 @@ Model-assisted adversarial review: structural completeness 0.992.
 
 | Version | Date | Status | File |
 |---------|------|--------|------|
+| Proposal: media timeline | 2026-12-03 | Open (dated record; registers nothing; the join between takes along time and the time binding of a region on @VID, deferred by v4.1 §4.4.7 and v4.2 §4.10) | [PROPOSAL-MEDIA-TIMELINE.md](PROPOSAL-MEDIA-TIMELINE.md) |
 | Proposal: media regions and layers | 2026-09-12 | Adopted 2026-09-18 by v4.2 (dated record; registers nothing) | [PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md](PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md) |
 | v4.2 Media Regions and Image Layers | 2026-09-18 | **Current stable** (expression layer: regions as document-scoped entities with four body keys pts, bnd, vtx, msk; masks by reference or geometry; image layers composed by MERGE with ::LIST line order as stacking order; no new verb, key, entity or declaration; four amendments to released text in its §4.12) | [SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) |
 | v4.1 Media Profile | 2026-09-12 | Stable (expression layer: 20-key media profile and @IMG, @VID, @AUD on the v4 line; core 29 and 88 verbs unchanged; first published in release v5.0-pre.2.1.0) | [SPEC-v4.1-MEDIA-PROFILE.md](SPEC-v4.1-MEDIA-PROFILE.md) |
@@ -162,6 +163,7 @@ Model-assisted adversarial review: structural completeness 0.992.
 | [SPEC-v4.1-MEDIA-PROFILE.md](SPEC-v4.1-MEDIA-PROFILE.md) | **v4.1** — media profile (20 target-gated keys) and media entities (@IMG, @VID, @AUD), expression layer |
 | [SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) | **v4.2** — media regions (pts, bnd, vtx, msk body keys), masks and image layers on the v4 stable line, expression layer |
 | [PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md](PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md) | Adopted proposal (2026-09-18, by v4.2), kept as the dated record — region, mask and layer operations |
+| [PROPOSAL-MEDIA-TIMELINE.md](PROPOSAL-MEDIA-TIMELINE.md) | Open proposal (filed 2026-12-03), a dated record — the join between takes along time and the time binding of a region on @VID; registers nothing |
 | [SEED_COMPLETE.md](SEED_COMPLETE.md) | The book in symbols, written for models to read (narrative edition). Not normative: where it and the SPEC files differ, the SPEC files govern |
 | [SPEC-v5.0.md](SPEC-v5.0.md) | **v5.0** — judgment layer, merged spec: Parts I–IV (latest; released as 5.0.0 and revised since, see the version table) |
 | [SPEC-v4.0-FINAL.md](SPEC-v4.0-FINAL.md) | v4.0 Final — execution semantics (current stable) |
