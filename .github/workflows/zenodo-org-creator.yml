@@ -1,0 +1,85 @@
+name: Zenodo creator type
+
+# Zenodo's GitHub integration reads .zenodo.json through its legacy deserializer, which files every
+# creator as a person. iLang Inc. is an organization, so each new record that names it is edited once:
+# the creator entry becomes {type: organizational, name: iLang Inc.} and nothing else changes. The job
+# compares the record before and after and publishes only when creators is the one field that differs.
+# Records naming other creators are left as they are.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'List the records that would change, change nothing'
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: zenodo-org-creator
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Set iLang Inc. records to organizational
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        shell: python
+        run: |
+          import os, json, urllib.request
+          T = os.environ['ZENODO_TOKEN']
+          DRY = os.environ['DRY_RUN'] == 'true'
+          RDM = 'application/vnd.inveniordm.v1+json'
+          NAME = 'iLang Inc.'
+          ORG = {'type': 'organizational', 'name': NAME}
+
+          def call(method, path, body=None, ctype=None):
+              h = {'Authorization': 'Bearer ' + T, 'Accept': RDM}
+              if ctype:
+                  h['Content-Type'] = ctype
+              req = urllib.request.Request('https://zenodo.org/api' + path, data=body, headers=h, method=method)
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.loads(r.read().decode('utf-8') or 'null')
+
+          def needs(md):
+              return any(c['person_or_org'].get('name') == NAME and c['person_or_org'] != ORG
+                         for c in md.get('creators', []))
+
+          todo, page = [], 1
+          while True:
+              hits = call('GET', f'/user/records?size=100&sort=newest&page={page}')['hits']['hits']
+              todo += [h['id'] for h in hits if h.get('is_published') and needs(h['metadata'])]
+              if len(hits) < 100:
+                  break
+              page += 1
+          print('records to change:', todo or 'none')
+          if DRY:
+              raise SystemExit(0)
+
+          for R in todo:
+              rec = call('GET', f'/records/{R}')
+              if not needs(rec['metadata']):
+                  continue
+              call('POST', f'/records/{R}/draft', ctype='application/json')
+              d = call('GET', f'/records/{R}/draft')
+              for c in d['metadata']['creators']:
+                  if c['person_or_org'].get('name') == NAME:
+                      c['person_or_org'] = dict(ORG)
+              d['metadata']['rights'] = [{'id': r['id']} if 'id' in r else r for r in d['metadata'].get('rights', [])]
+              put = call('PUT', f'/records/{R}/draft', json.dumps(d).encode('utf-8'), 'application/json')
+              if put.get('errors'):
+                  raise SystemExit(f'{R}: draft refused: {put["errors"]}')
+              now = call('GET', f'/records/{R}/draft')
+              diff = sorted(k for k in set(rec['metadata']) | set(now['metadata'])
+                            if rec['metadata'].get(k) != now['metadata'].get(k))
+              if diff != ['creators']:
+                  raise SystemExit(f'{R}: fields other than creators would change: {diff}; draft left unpublished')
+              pub = call('POST', f'/records/{R}/draft/actions/publish')
+              print(R, rec['metadata'].get('version'), '->', json.dumps(pub['metadata']['creators']))
