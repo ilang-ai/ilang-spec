@@ -2,18 +2,18 @@
   "brand": "iLang",
   "runtime_schema": 1,
   "channel": "latest",
-  "version": "2026.11.30-eeea64a00e16",
+  "version": "2026.12.06-4b38cb036c9e",
   "bundle_url": "https://runtime.ilang.app/ilang-latest.md",
   "sha256_url": "https://runtime.ilang.app/ilang-latest.sha256",
   "source_repo": "https://github.com/ilang-ai/ilang-spec",
-  "source_commit": "9b401b0c836b12ddd737600f652e93c014f5300c",
-  "commit": "9b401b0c836b12ddd737600f652e93c014f5300c",
-  "updated_at": "2026-11-30T22:34:07-05:00",
+  "source_commit": "552dbf194a277c73deec2a8c0f296646590770d5",
+  "commit": "552dbf194a277c73deec2a8c0f296646590770d5",
+  "updated_at": "2026-12-06T08:10:12-05:00",
   "bundles": {
     "core": {
       "url": "https://runtime.ilang.app/ilang-latest.md",
-      "sha256": "eeea64a00e16226174f95779e079ba543b5973bd0d726331a397eb8f52459185",
-      "bytes": 113231,
+      "sha256": "4b38cb036c9e4a96d5fce7c6f93c168b5826589b4af5e045cbbcef1188ed687e",
+      "bytes": 113195,
       "sources": [
         "SPEC.md",
         "SPEC-v4.0-FINAL.md",
@@ -22,8 +22,8 @@
     },
     "full": {
       "url": "https://runtime.ilang.app/ilang-full.md",
-      "sha256": "5a1c74df23d5fe92c7fe70ccf7461a9f6c73156149afbe7eddce3946f7a90bac",
-      "bytes": 204172,
+      "sha256": "502022690aa3646b245694af9fc7bb7d8856ba041b15e8574c1363d2c4d2f65d",
+      "bytes": 205442,
       "sources": [
         "SPEC.md",
         "SPEC-v4.0-FINAL.md",
@@ -32,13 +32,13 @@
     },
     "media": {
       "url": "https://runtime.ilang.app/ilang-media-latest.md",
-      "sha256": "2d30a702c6ecb9b23672672ddec97ce8e85fcfd8284af2ffa51da0043af6cd96",
-      "bytes": 64147,
+      "sha256": "47d8fc30e4eb64e68f573bc22ce5b41288bb9306b1420df5d99127756cbb7d0b",
+      "bytes": 64108,
       "sources": [
         "SPEC-v4.1-MEDIA-PROFILE.md",
         "SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md"
       ]
     }
   },
-  "pinned": "https://runtime.ilang.app/versions/2026.11.30-eeea64a00e16/manifest.json"
+  "pinned": "https://runtime.ilang.app/versions/2026.12.06-4b38cb036c9e/manifest.json"
 }

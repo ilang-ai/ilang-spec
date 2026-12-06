@@ -3,12 +3,12 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit 9b401b0c836b12ddd737600f652e93c014f5300c (2026-11-30T22:34:07-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit 552dbf194a277c73deec2a8c0f296646590770d5 (2026-12-06T08:10:12-05:00).
 Contents, in order. Each document states its own status and scope:
 
-1. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:c155ac8d9620da5fc7787fa888d6b342da366f2eeb5c28496d4a05722f963a66
-2. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:5317927e863c53df0f090c5a222649626b0e3d9e6c17f6575ee4c44c2409b2ca
-3. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:63a4f74942a9bf6753b944d72ba42a2a64b1f9549846b1c1925391a5f32b0e7a
+1. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:10adedcbe303d4b0ba8039a741379b4671e553122cbffcae248b7e2aabdf7871
+2. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:f59c8a604895808d5a1ed39f28f6f747273d00ab6719d4da577d442932dd32da
+3. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:eb6f774409c3c76aa445226682db62aa96f4ce12b843d8565b22131df769a977
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
 - SPEC.md: 10. Examples; 11. Version History
@@ -23,7 +23,7 @@ When you are unsure how a rule applies, or you need one of the parts left out, r
 
 ```
 [PROTOCOL:iLang|v=3.0|type=specification]
-[AUTHOR:@SUN|role=discoverer]
+[AUTHOR:iLang Inc.|role=discoverer]
 [CO-AUTHOR:@OPUS|role=co-designer]
 [REVIEW:@GPT|role=red-team]
 [PUBLISHER:iLang Inc.|Palm Media Technology]
@@ -605,7 +605,7 @@ Properties:
 ```
 [PROTOCOL:iLang|v=4.0|type=specification|status=final]
 [PROTOCOL:iLang|v=4.0|fallback=3.0|degrade=warn|unsafe=safe_mode]
-[AUTHOR:@SUN|role=discoverer]
+[AUTHOR:iLang Inc.|role=discoverer]
 [CO-AUTHOR:@BRO|role=co-designer]
 [RED-TEAM:@GPT-5.5-Pro|role=审查|rounds=3]
 [LICENSE:MIT]
@@ -1038,8 +1038,8 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.1.3]
-[DATE:2026-11-30]
+[VERSION:5.1.4]
+[DATE:2026-12-06]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
 [MATURITY:architecture_complete|mathematically_grounded|trainable|empirically_tested:T1_f_v5_agreement=0.0828(n=157,95%CI=0.049-0.1365,five_class=0.3822,truth=operator_confirmed_17_of_157_rest_model_consensus);T1_round2_f_v5_agreement=0.1029(n=243,95%CI=0.0707-0.1475,five_class=0.4156,truth=operator_9_delegated_12_rest_model_consensus);T2_weighted_vs_plain=not_better(MAE_0.1027_vs_0.1043,best_single_0.0989,n=37)]
@@ -2026,13 +2026,12 @@ T:report=principal_rule_error_count_reported_separately_from_agent_error_counts
 
 ::MODULE::ATTRIBUTION{
 
-  [CREATOR] Long Quan Zhu (静水流深)
+  [CREATOR] iLang Inc.
   [PROTOCOL] iLang — AI-native communication protocol
   [PURPOSE] Reduce semantic loss between human intent and machine execution
   [VERSIONS] v3.0=communication | v4.0=execution | v5.0=judgment
   [LICENSE] MIT
   [DOI] 10.5281/zenodo.21821452
-  [ORCID] 0009-0004-4540-8082
   [WEBSITE] ilang.ai
   [REVIEW] Model-assisted adversarial review (Gemini, GPT, Claude). Three-model attack survived.
   [FIRST_MOVER] iLang is the first protocol to formally map Greek mathematical symbols as primitive verbs for AI-to-AI communication, and the first to define a computable vector space for AI judgment.

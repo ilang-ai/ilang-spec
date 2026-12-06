@@ -3,11 +3,11 @@
 Optional extension for image, video and audio work.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit 9b401b0c836b12ddd737600f652e93c014f5300c (2026-11-30T22:34:07-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit 552dbf194a277c73deec2a8c0f296646590770d5 (2026-12-06T08:10:12-05:00).
 Contents, in order. Each document states its own status and scope:
 
-1. SPEC-v4.1-MEDIA-PROFILE.md: media profile: image, video and audio vocabulary (v4.1). sha256:44a316a12bb3d32b191a05e948137ca1befaabf14cc0a9a12e1a0ef7bb9ce8f2
-2. SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md: media regions, masks and image layers (v4.2). sha256:7faf310c1dead388f0d7ca9c06416513b5077318c766ebeb6608fa71f468fcfd
+1. SPEC-v4.1-MEDIA-PROFILE.md: media profile: image, video and audio vocabulary (v4.1). sha256:75b19e660a6677e311f8be0b722f652e4fd163965e6952040106c5c81158ed8e
+2. SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md: media regions, masks and image layers (v4.2). sha256:89585aae195298033adab66de5a96a8d8c1b01b9ba9b52116ca3e147d64fd8c1
 
 ===== BEGIN SPEC-v4.1-MEDIA-PROFILE.md =====
 
@@ -15,7 +15,7 @@ Contents, in order. Each document states its own status and scope:
 
 ::STATE{@SPEC, id:v4.1-MEDIA-PROFILE, layer:expression, status:adopted, date:2026-09-12}
 ::STATE{@SPEC, extends:SPEC.md_§4_§5, stable_line:v4, builds_on:SPEC-v4.0-FINAL}
-::STATE{@SPEC, authors:Max(@SUN)+CC(@CLAUDE), registered_by:@SUN}
+::STATE{@SPEC, authors:iLang Inc.+CC(@CLAUDE), registered_by:@SUN}
 ::STATE{@SPEC, core_modifiers:29, core_unchanged:true, media_profile:20, counted_separately:true}
 ::STATE{@SPEC, entities_core:8, entities_external:6, entities_role:8, all_unchanged:true, media_tier:3}
 ::STATE{@SPEC, verbs:88, verbs_unchanged:true, greek_aliases:13, aliases_unchanged:true}
@@ -290,7 +290,7 @@ No verb is added for media generation. Generation is `GEN` with a media target; 
 ::STATE{@SPEC, id:v4.2-MEDIA-REGIONS-AND-LAYERS, layer:expression, status:adopted, date:2026-09-18}
 ::STATE{@SPEC, extends:SPEC-v4.1-MEDIA-PROFILE, stable_line:v4, builds_on:SPEC-v4.0-FINAL}
 ::STATE{@SPEC, adopts:PROPOSAL-MEDIA-REGIONS-AND-LAYERS, proposal_filed:2026-09-12, proposal_first_release:v4.1.0}
-::STATE{@SPEC, authors:Long_Quan_Zhu(Max/@SUN)+CC(@CLAUDE), orcid:0009-0004-4540-8082, registered_by:@SUN, registered:2026-09-18}
+::STATE{@SPEC, authors:iLang Inc.+CC(@CLAUDE), registered_by:@SUN, registered:2026-09-18}
 ::STATE{@SPEC, first_published:release_v4.2.0}
 ::STATE{@SPEC, core_modifiers:29, media_profile:20, both_unchanged:true, region_body_keys:4, counted_separately:true}
 ::STATE{@SPEC, entities_core:8, entities_external:6, entities_role:8, media_tier:3, all_unchanged:true}
