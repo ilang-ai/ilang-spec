@@ -12,8 +12,8 @@
 
 ::RUBRIC{C1: CODE-CHAIN.ilang.md passes the canon grammar validator in strict mode|check:cmd|run:"python -X utf8 ilang_grammar_validator.py --lint products/code-chain/CODE-CHAIN.ilang.md --strict"|expect:0}
 ::RUBRIC{C2: CODE-CHAIN.iml is what the reference codec of IML 0.6 compiles from CODE-CHAIN.ilang.md and it decompiles back to it|check:cmd|run:"python -X utf8 products/check_product.py --dir products/code-chain --iml"|expect:0}
-::RUBRIC{C3: the iLang file is the released one|check:file|path:products/code-chain/CODE-CHAIN.ilang.md|sha256:ab24c19c724c657392008250f8210bc17b2c40e02cb69ddb36cc87c33ea6e676}
-::RUBRIC{C4: the IML file is the released one|check:file|path:products/code-chain/CODE-CHAIN.iml|sha256:d3500cb84fc52e964500943ea0412e9d2d6aa3c228c3dc7c61c6d09f4e0b5bd2}
+::RUBRIC{C3: the iLang file is the released one|check:file|path:products/code-chain/CODE-CHAIN.ilang.md|sha256:f3843c63cb7124ec376655b82f50b4e4988a97670895710513034858a6a9dd51}
+::RUBRIC{C4: the IML file is the released one|check:file|path:products/code-chain/CODE-CHAIN.iml|sha256:79e86a48725b8c74fc787c0fb5b3130bf0f1d7c5ce02f3b1903fe229d798edb2}
 ::RUBRIC{C5: the document fits one instruction field, at most 6000 characters|check:cmd|run:"python -X utf8 products/check_product.py --dir products/code-chain --length 6000"|expect:0}
 ::RUBRIC{C6: the chain in the README, the request line then the JUDGE block, passes both validators when written to a file under the canon header|check:human}
 ::RUBRIC{C7: the first repository, DeepSeekHarness, reads its chained commits back with its gate tools/code_chain.py check and reports 0 invalid, in a CI run|check:human}

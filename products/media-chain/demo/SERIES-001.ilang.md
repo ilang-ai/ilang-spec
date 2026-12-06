@@ -1,6 +1,6 @@
 ::ILANG::v5.0
 [TYPE:media_chain_series][ID:ILANG-MEDIA-CHAIN-DEMO-001][VERSION:1.0][DATE:2026-11-15][LANG:en]
-[FROM:@ai_chuhai][TO:@AGENT][STATUS:demo]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:demo]
 ::STATE{@OWNER, kind:person, role:owner_of_the_artifacts}
 ::STATE{@BANNER_LOOK, scope:session, mdm:photo, pal:"brand teal on white, high contrast", lgt:"flat, even", asp:16:9, rsl:1600x900, qly:high, fmt:png}
 ::FACT{series|artifact:a_signup_banner_for_an_article_of_the_owner|versions:3|payload_per_version:the_GEN_line_then_the_JUDGE_block_verbatim|verdicts:placeholders_until_the_owner_writes_his_own_words_on_his_own_images|conf:confirmed}

@@ -2,7 +2,7 @@
 
 ```
 [PROTOCOL:iLang|v=3.0|type=specification]
-[AUTHOR:@SUN|role=discoverer]
+[AUTHOR:iLang Inc.|role=discoverer]
 [CO-AUTHOR:@OPUS|role=co-designer]
 [REVIEW:@GPT|role=red-team]
 [PUBLISHER:iLang Inc.|Palm Media Technology]
@@ -769,7 +769,7 @@ iLang has dialects. The Chinese edition (满江红) uses classical Chinese as ca
 
 ```
 iLang v3.0 Final
-Max (@SUN) designed, Claude Opus co-authored, GPT red-teamed
+iLang Inc. designed, Claude Opus co-authored, GPT red-teamed
 iLang Inc. | Palm Media Technology | MIT License
 ilang.ai | github.com/ilang-ai
 ```

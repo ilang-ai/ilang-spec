@@ -25,8 +25,8 @@
 
 ::RUBRIC{C1: MEDIA-CHAIN.ilang.md passes the canon grammar validator in strict mode|check:cmd|run:"python -X utf8 ilang_grammar_validator.py --lint products/media-chain/MEDIA-CHAIN.ilang.md --strict"|expect:0}
 ::RUBRIC{C2: MEDIA-CHAIN.iml is what the reference codec of IML 0.6 compiles from MEDIA-CHAIN.ilang.md and it decompiles back to it|check:cmd|run:"python -X utf8 products/check_product.py --dir products/media-chain --iml"|expect:0}
-::RUBRIC{C3: the iLang file is the released one|check:file|path:products/media-chain/MEDIA-CHAIN.ilang.md|sha256:71e9a35600e98f722aca2cf4c59c8610d3ca5eeb973af970b183bfb51cf82d99}
-::RUBRIC{C4: the IML file is the released one|check:file|path:products/media-chain/MEDIA-CHAIN.iml|sha256:957606da7bd709ca21c1270d7d48a08ec0f3e44f0cebec8b9ad50ef2e3b0e0e3}
+::RUBRIC{C3: the iLang file is the released one|check:file|path:products/media-chain/MEDIA-CHAIN.ilang.md|sha256:c0bdce4ac4f208694227e434c83ffea9ab2090fae9046a9e855d2b9ff3a0b42a}
+::RUBRIC{C4: the IML file is the released one|check:file|path:products/media-chain/MEDIA-CHAIN.iml|sha256:799a771decb6690fa9968e4d902ad44ace8be42b0d96650ab9b278cabd49442f}
 ::RUBRIC{C5: the document fits one instruction field, at most 6000 characters|check:cmd|run:"python -X utf8 products/check_product.py --dir products/media-chain --length 6000"|expect:0}
 ::RUBRIC{C6: the file the site serves is byte-identical to MEDIA-CHAIN.ilang.md|check:cmd|run:"python -X utf8 products/check_product.py --dir products/media-chain --site https://ilang.ai/media-chain/MEDIA-CHAIN.ilang.md"|expect:0}
 ::RUBRIC{C7: the demo series passes the canon grammar validator in strict mode|check:cmd|run:"python -X utf8 ilang_grammar_validator.py --lint products/media-chain/demo/SERIES-001.ilang.md --strict"|expect:0}

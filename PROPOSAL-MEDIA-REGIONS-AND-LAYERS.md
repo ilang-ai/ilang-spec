@@ -2,7 +2,7 @@
 
 ::STATE{@PROPOSAL, id:MEDIA-REGIONS-LAYERS, status:adopted, filed:2026-09-12, adopted:2026-09-18, adopted_by:SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS, normative:false}
 ::STATE{@PROPOSAL, layer:expression, extends:SPEC-v4.1-MEDIA-PROFILE, version:v4.2}
-::STATE{@PROPOSAL, authors:Max(@SUN)+CC(@CLAUDE), filed_by:@SUN}
+::STATE{@PROPOSAL, authors:iLang Inc.+CC(@CLAUDE), filed_by:@SUN}
 
 Purpose: record, with a date, that region, mask and layer operations on media artifacts have
 been identified and scoped as the next extension of the expression layer, and set out the

@@ -2,7 +2,7 @@
 
 ::STATE{@SPEC, id:v4.1-MEDIA-PROFILE, layer:expression, status:adopted, date:2026-09-12}
 ::STATE{@SPEC, extends:SPEC.md_§4_§5, stable_line:v4, builds_on:SPEC-v4.0-FINAL}
-::STATE{@SPEC, authors:Max(@SUN)+CC(@CLAUDE), registered_by:@SUN}
+::STATE{@SPEC, authors:iLang Inc.+CC(@CLAUDE), registered_by:@SUN}
 ::STATE{@SPEC, core_modifiers:29, core_unchanged:true, media_profile:20, counted_separately:true}
 ::STATE{@SPEC, entities_core:8, entities_external:6, entities_role:8, all_unchanged:true, media_tier:3}
 ::STATE{@SPEC, verbs:88, verbs_unchanged:true, greek_aliases:13, aliases_unchanged:true}

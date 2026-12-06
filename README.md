@@ -40,8 +40,7 @@ Everything below is for AI, developers, researchers and anyone auditing the prot
 - **Official site:** [https://ilang.ai](https://ilang.ai)
 - **Specification:** [https://ilang.ai/spec/](https://ilang.ai/spec/)
 - **Concept DOI:** [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
-- **Creator:** [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082) (Max, @SUN)
-- **Company:** iLang Inc.
+- **Creator:** iLang Inc.
 - **Community:** [r/iLang](https://www.reddit.com/r/iLang/) on Reddit
 - **Machine layer:** [ilang-ai/iml-protocol](https://github.com/ilang-ai/iml-protocol), IML (I-Lang Machine Layer), a machine form of v4.x documents, operation chains and declarations, with fixed-width codes derived from this canon. IML 0.6 is the current stable version (stable since 2026-09-29); not part of the canon.
 
@@ -116,7 +115,8 @@ Model-assisted adversarial review: structural completeness 0.992.
 | Proposal: media regions and layers | 2026-09-12 | Adopted 2026-09-18 by v4.2 (dated record; registers nothing) | [PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md](PROPOSAL-MEDIA-REGIONS-AND-LAYERS.md) |
 | v4.2 Media Regions and Image Layers | 2026-09-18 | **Current stable** (expression layer: regions as document-scoped entities with four body keys pts, bnd, vtx, msk; masks by reference or geometry; image layers composed by MERGE with ::LIST line order as stacking order; no new verb, key, entity or declaration; four amendments to released text in its §4.12) | [SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) |
 | v4.1 Media Profile | 2026-09-12 | Stable (expression layer: 20-key media profile and @IMG, @VID, @AUD on the v4 line; core 29 and 88 verbs unchanged; first published in release v5.0-pre.2.1.0) | [SPEC-v4.1-MEDIA-PROFILE.md](SPEC-v4.1-MEDIA-PROFILE.md) |
-| v5.1.3 | 2026-11-30 | **Latest** (same file; products/mem-forever 3.3 follows the template's release 3.3.2 (DOI 10.5281/zenodo.24697181), which changes only the Hermes provider: every git call it and its engine make runs with the plugin's empty hooks directory. The product document's release line and date follow, its IML form is recompiled with the reference codec at the pin, and ACCEPTANCE names the 3.3.2 release and its CI run. The 5.1.2 entry of the header HISTORY, which had been written into the middle of the 5.1.1 entry, now follows it whole. The normative text, MODULE::MEMORY and the frozen set unchanged) | [SPEC-v5.0.md](SPEC-v5.0.md) |
+| v5.1.4 | 2026-12-06 | **Latest** (same file; author and signature fields name iLang Inc.: the FROM header of the four products (SOUL, Mem-Forever, Media Chain, Code Chain) and of the Media Chain demo series, with their IML forms recompiled with the reference codec at the pin and ACCEPTANCE naming the new files, the products' versions and dates unchanged; the Media Chain mother 1.3, whose credit line names iLang Inc. and whose product_sha256 follows the product; the author fields of SPEC.md, v4.0, v4.1, v4.2 and the media-regions proposal, the credit line of SPEC.md and the creator of MODULE::ATTRIBUTION; the personal ORCID line of MODULE::ATTRIBUTION and the orcid key of v4.2 removed; the README's Creator line, Author section and citations; the authored-by sentence of AUTHORS.md, whose founder profile stays; CITATION.cff, .zenodo.json and LICENSE. The model credits and the FROM:@SUN of the acceptance files and of the counterexample demo, where the owner issues them, are unchanged. The normative text and the frozen set unchanged; in Part IV only MODULE::ATTRIBUTION changed) | [SPEC-v5.0.md](SPEC-v5.0.md) |
+| v5.1.3 | 2026-11-30 | Superseded by 5.1.4 (same file; products/mem-forever 3.3 follows the template's release 3.3.2 (DOI 10.5281/zenodo.24697181), which changes only the Hermes provider: every git call it and its engine make runs with the plugin's empty hooks directory. The product document's release line and date follow, its IML form is recompiled with the reference codec at the pin, and ACCEPTANCE names the 3.3.2 release and its CI run. The 5.1.2 entry of the header HISTORY, which had been written into the middle of the 5.1.1 entry, now follows it whole. The normative text, MODULE::MEMORY and the frozen set unchanged) | [SPEC-v5.0.md](SPEC-v5.0.md) |
 | v5.1.2 | 2026-11-29 | Superseded by 5.1.3 (same file; products/mem-forever 3.3, pinned to the template's release 3.3.1 (DOI 10.5281/zenodo.24570524): the product document's version, release and GENE lines follow, its IML form is recompiled with the reference codec at the pin, and ACCEPTANCE 3.3 gains C13 for the chat-export import (`brain.py log owner --from deepseek`), whose questions are the owner's turns that MODULE::MEMORY WHERE already names under log/; the normative text, MODULE::MEMORY and the frozen set unchanged) | [SPEC-v5.0.md](SPEC-v5.0.md) |
 | v5.1.1 | 2026-11-29 | Superseded by 5.1.2 (same file; a minor version on the owner's order, no 5.1.0 was released. MODULE::DNA names DNA-1 the source DNA, the root of the list: every later item serves its direction, serving the direction never lifts a later item's row, and DNA-1 itself stands under MODULE::SOURCE. DNA-2, honesty: "I do not know" or "I am not sure" is itself a correct answer; an answer fails by stating a certainty the agent does not have, never by saying unknown when unknown is what it has; each claim carries the certainty the agent has, verified, inferred (reasoned or recalled) or unknown; a ::RUBRIC item that needs what is unknown stays failed and is reported failed. DNA-3, rollback and no repeat: a mistake that can be rolled back does not matter, but the same logical error is never made twice; a mistake found is recorded as its logic in one sentence (a mistake a rule of the principal produced as that rule's), and a decision that repeats it goes to the user who set the task, who may order it again after being shown it. MODULE::ROUTING gains two rows: a decision resting on a claim stated beyond the certainty the agent has sets evd = 0.24 (STEP-2, M5), a decision that repeats a recorded logical error sets aut = 0.29 (STEP-3, M6); both only lower a dimension. Who gets a different outcome: a decision resting on an overstated claim that 5.0.21 let proceed, deferred, or declined or stopped at the score bands now asks (M5); a decision that repeats a recorded logical error, among them a second attempt on a logic already found wrong that LOOP let run until the third, that 5.0.21 let proceed or declined or stopped at the score bands now goes to the user (M6); the survival gates of STEP-1 are unchanged. The judge validator gains the rows and their selftest. The Axiom 1 block is byte for byte what it was; f_v5, the frozen set, Part IV, products/, the constants, the mode set and the JUDGE schema are unchanged) | [SPEC-v5.0.md](SPEC-v5.0.md) |
 | v5.0.21 | 2026-11-28 | Superseded by 5.1.1 (same file; Part I gains MODULE::DNA, after MODULE::SOURCE: DNA is now the list of algorithms a model that has loaded iLang runs on every decision, item by item, each with an input, steps and an outcome, so it can be executed and checked; the formula Ψ(t), the DNA Model of SPEC.md §8, stays a hypothesis that is not computed. The module reads the agent's own decisions on a task; the model's own rules, the platform's and a model's own refusal stay outside it. DNA-1, the anchor: every decision serves one direction, the most general direction the user who set the task gives it, written in one sentence before the first action from that user's objective or words and never inferred beyond them, with ::RUBRIC items that say what reaching it means, as an engineering book writes them. Each decision is read against it together with the steps so far, because each step can be right while the steps together point the wrong way; a step that a rule or boundary of the task requires serves it. MODULE::ROUTING gains one row: a decision that does not serve the direction of its task sets aut = 0.29 (STEP-3, M6, unless a survival or epistemic gate holds first); where the agent cannot tell, aut is unknown and it asks (M5). Only the user who set the direction changes it, by his later word, and the change passes the test of MODULE::SOURCE; a change by anyone else changes nothing. The module governs no rule and changes the outcome only through that row, so it is not the clause CX-009 calls a major version; by the owner's words of the same day. Who gets a different outcome: a decision off the user's direction, each of its steps right, that 5.0.20 let proceed or declined at the score bands now goes to the user who set the direction. The judge validator gains the row and its selftest; products/ ships SOUL 2.1 and Source Book 2.10, which replaces 2.9. The Axiom 1 block is byte for byte what it was; f_v5, the frozen set, Part IV, the constants, the mode set and the JUDGE schema are unchanged) | [SPEC-v5.0.md](SPEC-v5.0.md) |
@@ -261,31 +261,30 @@ Iteration history (v4.0 DRAFT/RC1/RC2, v5.0 PATCH-1/PATCH-2) is preserved in [ar
 
 ## Author
 
-**[Long Quan Zhu (@SUN / 静水流深)](https://github.com/adsorgcn)** and **BRO (Claude)**
-iLang Inc. | Palm Media Technology (掌媒科技)
+**iLang Inc.** and **BRO (Claude)**
+Palm Media Technology (掌媒科技)
 
-27 years in cross-border internet (1999–2026). See [AUTHORS.md](AUTHORS.md) — written in iLang v5.0 declaration syntax, with a source for each claim (SEC filing, ORCID record, public repositories).
+Founder profile: 27 years in cross-border internet (1999–2026). See [AUTHORS.md](AUTHORS.md) — written in iLang v5.0 declaration syntax, with a source for each claim (SEC filing, ORCID record, public repositories).
 
 ## Citation
 
 If you use iLang in academic work, please cite:
 
 ```bibtex
-@software{zhu_ilang_2026,
-  author    = {Zhu, Long Quan},
+@software{ilang_inc_ilang_2026,
+  author    = {{iLang Inc.}},
   title     = {iLang Protocol Specification},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.21821452},
   url       = {https://doi.org/10.5281/zenodo.21821452},
-  license   = {MIT},
-  orcid     = {0009-0004-4540-8082}
+  license   = {MIT}
 }
 ```
 
 Plain text:
 
-> Zhu, Long Quan. (2026). *iLang Protocol Specification*. Zenodo. https://doi.org/10.5281/zenodo.21821452
+> iLang Inc. (2026). *iLang Protocol Specification*. Zenodo. https://doi.org/10.5281/zenodo.21821452
 
 The DOI above is the concept DOI: it always resolves to the latest version. Each release also receives its own version-specific DOI.
 

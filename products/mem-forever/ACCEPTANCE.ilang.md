@@ -12,8 +12,8 @@
 
 ::RUBRIC{C1: MEM-FOREVER.ilang.md passes the canon grammar validator in strict mode|check:cmd|run:"python ilang_grammar_validator.py --lint products/mem-forever/MEM-FOREVER.ilang.md --strict"|expect:0}
 ::RUBRIC{C2: MEM-FOREVER.iml is what the reference codec of IML 0.6 compiles from MEM-FOREVER.ilang.md and it decompiles back to it|check:cmd|run:"python products/check_product.py --dir products/mem-forever --iml"|expect:0}
-::RUBRIC{C3: the iLang file is the released one|check:file|path:products/mem-forever/MEM-FOREVER.ilang.md|sha256:b708641b1c5526b669c2012811ae62048cb211e6719e5f3279ce88aba0450413}
-::RUBRIC{C4: the IML file is the released one|check:file|path:products/mem-forever/MEM-FOREVER.iml|sha256:7b33733c01d133af749d821cb4088c1072e7edae4f0a729ff59ef3fa7e4af269}
+::RUBRIC{C3: the iLang file is the released one|check:file|path:products/mem-forever/MEM-FOREVER.ilang.md|sha256:eef2d134c6671934f97fd833d908f484a368f9d483d63cd7e2d4f074d09379c1}
+::RUBRIC{C4: the IML file is the released one|check:file|path:products/mem-forever/MEM-FOREVER.iml|sha256:724afcfdf843e59f8ae1ee74fcc82a8d293771e6988ebbe741c7527f2e728350}
 ::RUBRIC{C5: the document fits one instruction field, at most 6000 characters|check:cmd|run:"python products/check_product.py --dir products/mem-forever --length 6000"|expect:0}
 ::RUBRIC{C6: the file the site serves is byte-identical to MEM-FOREVER.ilang.md|check:cmd|run:"python products/check_product.py --dir products/mem-forever --site https://ilang.ai/memory/MEM-FOREVER.ilang.md"|expect:0}
 ::RUBRIC{C7: the template repository at release 3.3.2 passes its own acceptance checks: brain.py check 0 errors, every Markdown file with blocks validator-clean in strict mode, the five instruction files byte-identical to the body of the skill, the hook scripts parse, tools/test_brain.py passes its 45 scenarios, and hermes/test_hermes_plugin.py its 49 checks with hermes/engine/brain.py byte-identical to tools/brain.py|check:human}

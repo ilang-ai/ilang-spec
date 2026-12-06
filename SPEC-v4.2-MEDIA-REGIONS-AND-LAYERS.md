@@ -3,7 +3,7 @@
 ::STATE{@SPEC, id:v4.2-MEDIA-REGIONS-AND-LAYERS, layer:expression, status:adopted, date:2026-09-18}
 ::STATE{@SPEC, extends:SPEC-v4.1-MEDIA-PROFILE, stable_line:v4, builds_on:SPEC-v4.0-FINAL}
 ::STATE{@SPEC, adopts:PROPOSAL-MEDIA-REGIONS-AND-LAYERS, proposal_filed:2026-09-12, proposal_first_release:v4.1.0}
-::STATE{@SPEC, authors:Long_Quan_Zhu(Max/@SUN)+CC(@CLAUDE), orcid:0009-0004-4540-8082, registered_by:@SUN, registered:2026-09-18}
+::STATE{@SPEC, authors:iLang Inc.+CC(@CLAUDE), registered_by:@SUN, registered:2026-09-18}
 ::STATE{@SPEC, first_published:release_v4.2.0}
 ::STATE{@SPEC, core_modifiers:29, media_profile:20, both_unchanged:true, region_body_keys:4, counted_separately:true}
 ::STATE{@SPEC, entities_core:8, entities_external:6, entities_role:8, media_tier:3, all_unchanged:true}

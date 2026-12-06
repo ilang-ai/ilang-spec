@@ -17,11 +17,8 @@ abstract: >-
   and image layers on the v4 line with no new verb, key or entity.
 type: software
 authors:
-  - given-names: "Long Quan"
-    family-names: "Zhu"
-    alias: "静水流深"
-    orcid: "https://orcid.org/0009-0004-4540-8082"
-    affiliation: "iLang Inc."
+  - name: "iLang Inc."
+    website: "https://ilang.ai"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.21821452

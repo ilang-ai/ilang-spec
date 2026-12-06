@@ -3,7 +3,7 @@
 ```
 [PROTOCOL:iLang|v=4.0|type=specification|status=final]
 [PROTOCOL:iLang|v=4.0|fallback=3.0|degrade=warn|unsafe=safe_mode]
-[AUTHOR:@SUN|role=discoverer]
+[AUTHOR:iLang Inc.|role=discoverer]
 [CO-AUTHOR:@BRO|role=co-designer]
 [RED-TEAM:@GPT-5.5-Pro|role=审查|rounds=3]
 [LICENSE:MIT]

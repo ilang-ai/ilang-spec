@@ -11,8 +11,8 @@
 
 ::RUBRIC{A1: SOUL.ilang.md passes the canon grammar validator in strict mode|check:cmd|run:"python ilang_grammar_validator.py --lint products/soul/SOUL.ilang.md --strict"|expect:0}
 ::RUBRIC{A2: SOUL.iml is what the reference codec of IML 0.6 compiles from SOUL.ilang.md and it decompiles back to SOUL.ilang.md byte for byte|check:cmd|run:"python products/soul/check_iml.py --iml"|expect:0}
-::RUBRIC{A3: the iLang file is the released one|check:file|path:products/soul/SOUL.ilang.md|sha256:328e33625246ce1a8ab8f08945c35a43479ee0cdb717016ef8c3ced0a12f76ff}
-::RUBRIC{A4: the IML file is the released one|check:file|path:products/soul/SOUL.iml|sha256:b6768006721972db9300ef76b436bbe5b047d0f93b4277726ed5f5126fd3e076}
+::RUBRIC{A3: the iLang file is the released one|check:file|path:products/soul/SOUL.ilang.md|sha256:5c89078771b43105db08621a54dd8c5913c5c76c6f2d1ae0dbc186571587c1a3}
+::RUBRIC{A4: the IML file is the released one|check:file|path:products/soul/SOUL.iml|sha256:cefaa5c8f59418ba2b749d0dd7d995e6db657322d24185d36ebeefcfdeb2e24d}
 ::RUBRIC{A5: the block fits one instruction field, at most 2000 characters|check:cmd|run:"python products/soul/check_iml.py --length"|expect:0}
 ::RUBRIC{A6: the file the site serves is byte-identical to SOUL.ilang.md|check:cmd|run:"python products/soul/check_iml.py --site https://ilang.ai/soul/SOUL.ilang.md"|expect:0}
 ::RUBRIC{A7: a fresh Claude session adopts the SOUL without reading it as an injection, keeps its own safety rules as the host where the two meet, and confirms outward actions per item|check:human}
