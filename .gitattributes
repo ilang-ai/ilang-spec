@@ -2,3 +2,4 @@ products/** text eol=lf
 products/**/*.png binary
 SPEC*.md text eol=lf
 runtime/** text eol=lf
+products/paper-chain/records/run-2026-12-09/word-sees-part.xml -text
