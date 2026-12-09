@@ -1,4 +1,4 @@
-# Paper Chain 1.0
+# Paper Chain 1.1
 
 **Prove it's yours.** One line inside your paper says, in your own words, what you wrote and what the AI did. A hash of your drafts goes with it. Anyone with the file can read it back and check it; nobody has to guess.
 
@@ -31,8 +31,8 @@ The chain proves that the declaration was made in these words, that the record e
 
 | File | What |
 |---|---|
-| `PAPER-CHAIN.ilang.md` | the product, 1.0 (2026-12-09), the document an agent loads |
+| `PAPER-CHAIN.ilang.md` | the product, 1.1 (2026-12-09), the document an agent loads |
 | `PAPER-CHAIN.iml` | the same document compiled with the reference codec of IML 0.6 |
-| `ACCEPTANCE.ilang.md` | the acceptance items; C1 to C5 by code, C6 to C11 by a tester |
+| `ACCEPTANCE.ilang.md` | the acceptance items; C1 to C5 by code, C6 to C12 by a tester |
 
-First verifier, pending C8: [humanizer.solutions](https://humanizer.solutions/), the SAS-v0.1 site (`/api/v1/audit`, `/mcp`). Markers: [ilang-ai/humanizer](https://github.com/ilang-ai/humanizer), DOI 10.5281/zenodo.24882865. Canon: [SPEC-v5.0.md](../../SPEC-v5.0.md), MODULE::PRODUCT and MODULE::DNA DNA-2 VERIFY.
+First verifier: [humanizer.solutions](https://humanizer.solutions/), the SAS-v0.1 site (`/api/v1/audit`, `/mcp`); since 2026-12-09 it reports the counts with the lexicon version, the chain read back, the mode of its own act and the subtraction of DNA-2; C8 and C12 wait for a tester. Markers: [ilang-ai/humanizer](https://github.com/ilang-ai/humanizer), DOI 10.5281/zenodo.24882865. Canon: [SPEC-v5.0.md](../../SPEC-v5.0.md), MODULE::PRODUCT and MODULE::DNA DNA-2 VERIFY.
