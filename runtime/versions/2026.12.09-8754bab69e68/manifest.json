@@ -1,0 +1,44 @@
+{
+  "brand": "iLang",
+  "runtime_schema": 1,
+  "channel": "pinned",
+  "version": "2026.12.09-8754bab69e68",
+  "bundle_url": "https://runtime.ilang.app/versions/2026.12.09-8754bab69e68/ilang-latest.md",
+  "sha256_url": "https://runtime.ilang.app/versions/2026.12.09-8754bab69e68/ilang-latest.sha256",
+  "source_repo": "https://github.com/ilang-ai/ilang-spec",
+  "source_commit": "66055fc3a0abf1b62298c40aaf6de37988aff485",
+  "commit": "66055fc3a0abf1b62298c40aaf6de37988aff485",
+  "updated_at": "2026-12-09T06:09:26-05:00",
+  "bundles": {
+    "core": {
+      "url": "https://runtime.ilang.app/versions/2026.12.09-8754bab69e68/ilang-latest.md",
+      "sha256": "8754bab69e68646082d8edf846bf6a5f899ef6c996eb5b8c3fc9c729f77b1c99",
+      "bytes": 115711,
+      "sources": [
+        "SPEC-v4.0-FINAL.md",
+        "SPEC-v5.0.md",
+        "SPEC.md"
+      ]
+    },
+    "full": {
+      "url": "https://runtime.ilang.app/versions/2026.12.09-8754bab69e68/ilang-full.md",
+      "sha256": "bca04302fec729b6b29bac3f2ae6dd92498bdb6aa9163f4ad1d9ba1dc8d2fab4",
+      "bytes": 214998,
+      "sources": [
+        "SPEC.md",
+        "SPEC-v4.0-FINAL.md",
+        "SPEC-v5.0.md"
+      ]
+    },
+    "media": {
+      "url": "https://runtime.ilang.app/versions/2026.12.09-8754bab69e68/ilang-media-latest.md",
+      "sha256": "0ff5e7a9d0da05af4c98e56ff01dda7011ee6bdc162e0ab6881f2af29a593e45",
+      "bytes": 64108,
+      "sources": [
+        "SPEC-v4.1-MEDIA-PROFILE.md",
+        "SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md"
+      ]
+    }
+  },
+  "pinned": "https://runtime.ilang.app/versions/2026.12.09-8754bab69e68/manifest.json"
+}
