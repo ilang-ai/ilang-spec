@@ -8,14 +8,6 @@
       "purpose": "iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.",
       "sources": [
         {
-          "path": "SPEC.md",
-          "layer": "communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final)",
-          "drop": [
-            "## 10. Examples",
-            "## 11. Version History"
-          ]
-        },
-        {
           "path": "SPEC-v4.0-FINAL.md",
           "layer": "execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable)",
           "drop": [
@@ -41,6 +33,14 @@
           ],
           "drop_lines": [
             "[HISTORY:"
+          ]
+        },
+        {
+          "path": "SPEC.md",
+          "layer": "communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final)",
+          "drop": [
+            "## 10. Examples",
+            "## 11. Version History"
           ]
         }
       ],
