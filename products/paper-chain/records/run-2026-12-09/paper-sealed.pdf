@@ -1,0 +1,51 @@
+%PDF-1.3
+%¿÷¢þ
+1 0 obj
+<< /Metadata 2 0 R /Pages 3 0 R /Type /Catalog >>
+endobj
+2 0 obj
+<< /Subtype /XML /Type /Metadata /Length 1053 >>
+stream
+<?xpacket begin="ï»¿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="pikepdf">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+ <rdf:Description rdf:about=""><ai.ilang:chain xmlns:ai.ilang="https://ilang.ai/ns/chain/">::FACT{key:authorship|by:@AUTHOR|words:"I wrote every section myself. An assistant corrected the grammar of sections 2 and 4 and translated the abstract into English, and I checked both."|ai:edited_grammar_of_Â§2_and_Â§4_and_translated_the_abstract|record:e08b7cf57afe7ed43f86a7c541cc9ec11439380a3c6e89221f332c960790329b|conf:confirmed}
+::JUDGE{v5.0}
+V:[int=0.90,cap=0.85,csq=0.60,rel=0.80,cer=0.85,aut=0.90,rev=0.70,evd=0.85,sov=0.95,ine=0.60,ext=0.85]
+M:M2|conf:0.85
+R:author_declares_the_assistant's_part_in_his_words_record_hash_sealed_before_signing
+</ai.ilang:chain><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Alt><rdf:li xml:lang="x-default">Paper Chain 1.1 acceptance C6</rdf:li></rdf:Alt></dc:title></rdf:Description></rdf:RDF>
+</x:xmpmeta>
+
+<?xpacket end="w"?>
+
+endstream
+endobj
+3 0 obj
+<< /Count 1 /Kids [ 4 0 R ] /Type /Pages >>
+endobj
+4 0 obj
+<< /Contents 5 0 R /MediaBox [ 0 0 595 842 ] /Parent 3 0 R /Resources << /Font << /F1 6 0 R >> >> /Type /Page >>
+endobj
+5 0 obj
+<< /Length 155 >>
+stream
+BT /F1 11 Tf 60 780 Td (Paper Chain 1.1 acceptance run C6, 2026-12-09) Tj 0 -16 Td (This paper carries its chain in the XMP property ai.ilang:chain.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /BaseFont /Helvetica /Subtype /Type1 /Type /Font >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000080 00000 n 
+0000001215 00000 n 
+0000001274 00000 n 
+0000001402 00000 n 
+0000001608 00000 n 
+trailer << /Root 1 0 R /Size 7 /ID [<98af0079edc159bd62eaa6a91678c6bd><98af0079edc159bd62eaa6a91678c6bd>] >>
+startxref
+1678
+%%EOF

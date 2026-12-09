@@ -1,0 +1,148 @@
+{
+ "run": "2026-12-09T12:56:32.312023+00:00",
+ "url": "https://humanizer.solutions/api/v1/audit",
+ "results": {
+  "C9": [
+   {
+    "ok": true,
+    "check": "chain.present is false"
+   },
+   {
+    "ok": true,
+    "check": "the verifier's mode is M5"
+   },
+   {
+    "ok": true,
+    "check": "the report tells the reader to ask the author"
+   },
+   {
+    "ok": true,
+    "check": "STATE says no_chain"
+   },
+   {
+    "ok": true,
+    "check": "no probability and no sentence that a person or a passage is AI-written"
+   },
+   {
+    "ok": true,
+    "check": "the AI question is marked unknown, no checker"
+   }
+  ],
+  "C12": [
+   {
+    "ok": true,
+    "check": "every one of the 13 verifier items carries a mark and a checker"
+   },
+   {
+    "ok": true,
+    "check": "chain present and intact"
+   },
+   {
+    "ok": true,
+    "check": "declaration verbatim"
+   },
+   {
+    "ok": true,
+    "check": "lexicon version 1.0.0"
+   },
+   {
+    "ok": true,
+    "check": "record subtracted against the shown manifest: 0"
+   },
+   {
+    "ok": true,
+    "check": "M subtracted against f_v5: 0"
+   },
+   {
+    "ok": true,
+    "check": "ai clause: not computed"
+   },
+   {
+    "ok": true,
+    "check": "by: unknown, the signature is the checker"
+   },
+   {
+    "ok": true,
+    "check": "words: none to compute"
+   },
+   {
+    "ok": true,
+    "check": "the declaration is subtracted on nothing else"
+   },
+   {
+    "ok": true,
+    "check": "the verifier's own mode M1 with an intact chain and the record shown"
+   },
+   {
+    "ok": true,
+    "check": "no probability, no verdict on a person"
+   },
+   {
+    "ok": true,
+    "check": "no chain: an exit, nothing subtracted"
+   },
+   {
+    "ok": true,
+    "check": "record not shown: unknown, an exit"
+   },
+   {
+    "ok": true,
+    "check": "record absent, none shown: an exit"
+   },
+   {
+    "ok": true,
+    "check": "a chain that does not parse: broken, never zero"
+   },
+   {
+    "ok": true,
+    "check": "broken chain: the verifier's own mode M5"
+   }
+  ],
+  "C11b": [
+   {
+    "ok": true,
+    "check": "problems says record does not match"
+   },
+   {
+    "ok": true,
+    "check": "the two hashes are shown: sha256 of the shown manifest, then the chain's"
+   },
+   {
+    "ok": true,
+    "check": "subtraction nonzero on record"
+   },
+   {
+    "ok": true,
+    "check": "mode M5, ask the author"
+   }
+  ],
+  "C11a": [
+   {
+    "tag": "structural",
+    "intact": false,
+    "mode": "M5",
+    "state": "declaration:broken",
+    "problems": [
+     "declaration: not the FACT line of PAPER-CHAIN 1.1 @DECLARATION"
+    ],
+    "signature_item": {
+     "stated": "the signature over the chain",
+     "mark": "unknown",
+     "by": "not read by this verifier; the file's signature validator is the checker"
+    }
+   },
+   {
+    "tag": "free-text",
+    "intact": true,
+    "mode": "M1",
+    "state": "declaration:zero_with_1_unknown",
+    "problems": [],
+    "signature_item": {
+     "stated": "the signature over the chain",
+     "mark": "unknown",
+     "by": "not read by this verifier; the file's signature validator is the checker"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "C6": {
+  "sealed_sha256": "f6348b6ab8218f64c339487944789f2d0172ad9913a47610a39ec447680f48ab",
+  "signed_sha256": "d9f0199860fb9e135c33ee8e27d1b463ecc47a9ce7f2b517a6d15c5af81efe33",
+  "chain_sha256": "221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef",
+  "readback_identical_sealed": true,
+  "readback_identical_signed": true,
+  "xmp": {
+   "filter": null,
+   "form": "attribute",
+   "prefix_in_file": "ai.ilang",
+   "xmp_bytes": 1283
+  },
+  "signature": [
+   {
+    "field": "AuthorSignature",
+    "signer_cn": "Paper Chain acceptance test author",
+    "intact": true,
+    "valid": true,
+    "trusted": true,
+    "coverage": "SignatureCoverageLevel.ENTIRE_FILE",
+    "modification_level": "ModificationLevel.NONE",
+    "summary": "INTACT:TRUSTED,UNTOUCHED"
+   }
+  ]
+ },
+ "C11a": {
+  "structural": {
+   "file": "paper-tampered-structural.pdf",
+   "sha256": "36f3b3b7887958f43f185642396ca17fefc94f3cf9d7bf1b799ce41ed8a0fab9",
+   "file_offset": 2520,
+   "chain_diff_bytes": [
+    20
+   ],
+   "signature": [
+    {
+     "field": "AuthorSignature",
+     "signer_cn": "Paper Chain acceptance test author",
+     "intact": false,
+     "valid": true,
+     "trusted": false,
+     "coverage": "SignatureCoverageLevel.ENTIRE_FILE",
+     "modification_level": "ModificationLevel.NONE",
+     "summary": "INVALID"
+    }
+   ]
+  },
+  "free_text": {
+   "file": "paper-tampered-free-text.pdf",
+   "sha256": "bb235434157230c94f6974d21acd52bfbccec3039aa18158e1d8b8b738d1fc7a",
+   "file_offset": 2558,
+   "chain_diff_bytes": [
+    50
+   ],
+   "signature": [
+    {
+     "field": "AuthorSignature",
+     "signer_cn": "Paper Chain acceptance test author",
+     "intact": false,
+     "valid": true,
+     "trusted": false,
+     "coverage": "SignatureCoverageLevel.ENTIRE_FILE",
+     "modification_level": "ModificationLevel.NONE",
+     "summary": "INVALID"
+    }
+   ]
+  }
+ },
+ "log": [
+  "pikepdf 10.18.4 | chain bytes 555 sha256 221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef",
+  "register_xml_namespace: pikepdf.models.metadata._core (uri: 'str', prefix: 'str') -> 'None'",
+  "sealed: paper-sealed.pdf 1957 bytes, sha256 f6348b6ab8218f64c339487944789f2d0172ad9913a47610a39ec447680f48ab",
+  "read back (lxml): {'filter': None, 'form': 'element', 'prefix_in_file': 'ai.ilang', 'xmp_bytes': 1053} | identical: True | sha256 read 221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef",
+  "pyHanko 0.38.2 | cryptography 50.0.2",
+  "signed: paper-sealed-signed.pdf 9394 bytes, sha256 d9f0199860fb9e135c33ee8e27d1b463ecc47a9ce7f2b517a6d15c5af81efe33",
+  "signature on the signed file: [{\"field\": \"AuthorSignature\", \"signer_cn\": \"Paper Chain acceptance test author\", \"intact\": true, \"valid\": true, \"trusted\": true, \"coverage\": \"SignatureCoverageLevel.ENTIRE_FILE\", \"modification_level\": \"ModificationLevel.NONE\", \"summary\": \"INTACT:TRUSTED,UNTOUCHED\"}]",
+  "chain read back from the signed file: {'filter': None, 'form': 'attribute', 'prefix_in_file': 'ai.ilang', 'xmp_bytes': 1283} | identical: True",
+  "needle b'key:authorship|' occurs 2 times; editing the last (the current Metadata stream)",
+  "tampered[structural] byte offset in file 2533; chain read back differs from the sealed chain at chain byte(s) [20]; signature: [{\"field\": \"AuthorSignature\", \"signer_cn\": \"Paper Chain acceptance test author\", \"intact\": false, \"valid\": true, \"trusted\": false, \"coverage\": \"SignatureCoverageLevel.ENTIRE_FILE\", \"modification_level\": \"ModificationLevel.NONE\", \"summary\": \"INVALID\"}]",
+  "needle b'I wrote every section' occurs 2 times; editing the last (the current Metadata stream)",
+  "tampered[free-text] byte offset in file 2568; chain read back differs from the sealed chain at chain byte(s) [50]; signature: [{\"field\": \"AuthorSignature\", \"signer_cn\": \"Paper Chain acceptance test author\", \"intact\": false, \"valid\": true, \"trusted\": false, \"coverage\": \"SignatureCoverageLevel.ENTIRE_FILE\", \"modification_level\": \"ModificationLevel.NONE\", \"summary\": \"INVALID\"}]"
+ ],
+ "run": "2026-12-09T12:55:08.146260+00:00"
+}
