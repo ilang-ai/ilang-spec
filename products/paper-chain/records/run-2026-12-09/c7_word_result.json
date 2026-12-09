@@ -1,0 +1,209 @@
+{
+ "item": "C7",
+ "acceptance": "products/paper-chain/ACCEPTANCE.ilang.md 1.1",
+ "word_processor": {
+  "name": "Microsoft Word",
+  "version": "16.0",
+  "build": "16.0.20625",
+  "click_to_run_version_to_report": "16.0.20625.20174",
+  "compatibility_mode_on_open": 12
+ },
+ "windows": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "version": "10.0.26300",
+  "edition": "Professional",
+  "product_name_in_registry": "Windows 10 Pro",
+  "display_version": "26H2",
+  "current_build": "26300",
+  "ubr": 10075
+ },
+ "machine": "MINISFORUM",
+ "tooling": {
+  "python": "3.13.17",
+  "pywin32": "312",
+  "reader": "c7_min_docx.py (standard library: zipfile + xml.etree.ElementTree)"
+ },
+ "input": {
+  "file": "paper-sealed-min.docx",
+  "bytes": 2587,
+  "sha256": "464c620d8f5ca95cab571360c9954ca523b3a420d06b8ed271593d7d3e4b7410",
+  "zip_parts": [
+   "[Content_Types].xml",
+   "_rels/.rels",
+   "customXml/_rels/item1.xml.rels",
+   "customXml/item1.xml",
+   "customXml/itemProps1.xml",
+   "word/_rels/document.xml.rels",
+   "word/document.xml"
+  ],
+  "sha256_after_run": "464c620d8f5ca95cab571360c9954ca523b3a420d06b8ed271593d7d3e4b7410"
+ },
+ "output": {
+  "file": "paper-sealed-min-after-word.docx",
+  "bytes": 13908,
+  "sha256": "cd80cb5711d057ee13dea8b5a1b3af8927e485914f712d2ae0f91e2da0968f2c",
+  "zip_parts": [
+   "[Content_Types].xml",
+   "_rels/.rels",
+   "customXml/_rels/item1.xml.rels",
+   "customXml/item1.xml",
+   "customXml/itemProps1.xml",
+   "docProps/app.xml",
+   "docProps/core.xml",
+   "word/_rels/document.xml.rels",
+   "word/document.xml",
+   "word/fontTable.xml",
+   "word/settings.xml",
+   "word/styles.xml",
+   "word/theme/theme1.xml",
+   "word/webSettings.xml"
+  ]
+ },
+ "chain": {
+  "file": "chain.txt",
+  "bytes": 555,
+  "sha256": "221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef"
+ },
+ "custom_xml_parts_in_word": {
+  "count": 4,
+  "parts": [
+   {
+    "index": 1,
+    "namespace_uri": "http://schemas.openxmlformats.org/package/2006/metadata/core-properties",
+    "built_in": true,
+    "id": "{6C3C8BC8-F283-45AE-878A-BAB7291924A1}"
+   },
+   {
+    "index": 2,
+    "namespace_uri": "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties",
+    "built_in": true,
+    "id": "{6668398D-A668-4E3E-A5EB-62B293D839F1}"
+   },
+   {
+    "index": 3,
+    "namespace_uri": "http://schemas.microsoft.com/office/2006/coverPageProps",
+    "built_in": true,
+    "id": "{55AF091B-3C7A-41E3-B477-F2FDAA23CFDA}"
+   },
+   {
+    "index": 4,
+    "namespace_uri": "https://ilang.ai/ns/chain/",
+    "built_in": false,
+    "id": "{42573B4D-590B-4D41-9162-D5EFFE09E68C}",
+    "xml_chars": 664
+   }
+  ]
+ },
+ "word_sees": {
+  "file": "word-sees-part.xml",
+  "written": true,
+  "bytes": 666,
+  "sha256": "61913bc5f7daa4bbb2b03e8b35d3ecd7932864b0168896481a5e04a5e15bf213",
+  "root_tag": "{https://ilang.ai/ns/chain/}ai.ilang.chain",
+  "crlf_count": 5,
+  "bare_lf_count": 0,
+  "lf_normalized": {
+   "bytes": 661,
+   "sha256": "d9b7190b29bfb637bbf998b3f14f3e8a34f234d25ba0718e4afd408595f23a5a",
+   "note": "the same bytes with every CRLF replaced by LF"
+  },
+  "text_bytes": 555,
+  "text_sha256": "221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef",
+  "text_identical_to_chain": true,
+  "first_diff_positions": []
+ },
+ "raw_custom_xml_parts": {
+  "input": {
+   "customXml/item1.xml": {
+    "bytes": 679,
+    "sha256": "cd8e2317efff66bf9a2af6b199d4848fa2ff8a3fec5312acb346ab4f1df8c6cf",
+    "xml_declaration": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>",
+    "crlf_count": 0,
+    "bare_lf_count": 6
+   }
+  },
+  "output": {
+   "customXml/item1.xml": {
+    "bytes": 683,
+    "sha256": "ae1dae6e7e0119696a2ecdc4923cfd16f6d2da17b7cd973e7fdcf977c3ea1f2c",
+    "xml_declaration": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>",
+    "crlf_count": 5,
+    "bare_lf_count": 0
+   }
+  }
+ },
+ "readback_method": "the reader unzips the docx and parses the part with an XML parser; the parser's line-end normalisation (XML 1.0 section 2.11, CRLF to LF) is applied before the text is compared with chain.txt",
+ "readback": {
+  "command": "python -X utf8 c7_min_docx.py read paper-sealed-min-after-word.docx c7_readback_after-word.chain.txt",
+  "returncode": 0,
+  "stderr": "",
+  "reader_output": {
+   "file": "paper-sealed-min-after-word.docx",
+   "bytes": 13908,
+   "sha256": "cd80cb5711d057ee13dea8b5a1b3af8927e485914f712d2ae0f91e2da0968f2c",
+   "parts": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "customXml/_rels/item1.xml.rels",
+    "customXml/item1.xml",
+    "customXml/itemProps1.xml",
+    "docProps/app.xml",
+    "docProps/core.xml",
+    "word/_rels/document.xml.rels",
+    "word/document.xml",
+    "word/fontTable.xml",
+    "word/settings.xml",
+    "word/styles.xml",
+    "word/theme/theme1.xml",
+    "word/webSettings.xml"
+   ],
+   "chain_parts": [
+    "customXml/item1.xml"
+   ],
+   "identical": [
+    true
+   ],
+   "readback_bytes": [
+    555
+   ],
+   "readback_sha256": [
+    "221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef"
+   ],
+   "first_diff_positions": [
+    []
+   ],
+   "chain_bytes": 555,
+   "chain_sha256": "221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef"
+  },
+  "readback_file": "c7_readback_after-word.chain.txt",
+  "readback_bytes": 555,
+  "readback_sha256": "221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef",
+  "identical": true,
+  "sha256_equals_chain": true,
+  "first_diff_positions": []
+ },
+ "c7": {
+  "identical": true,
+  "readback_sha256_equals_chain_sha256": true
+ },
+ "log": [
+  "input paper-sealed-min.docx 2587 bytes sha256 464c620d8f5ca95cab571360c9954ca523b3a420d06b8ed271593d7d3e4b7410",
+  "chain.txt 555 bytes sha256 221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef",
+  "Word.Application Version 16.0 Build 16.0.20625 (Click-to-Run VersionToReport 16.0.20625.20174)",
+  "opened C:\\Users\\easts\\Projects\\ilang-spec\\products\\paper-chain\\records\\run-2026-12-09\\paper-sealed-min.docx (CompatibilityMode 12)",
+  "CustomXMLParts.Count 4: 1 http://schemas.openxmlformats.org/package/2006/metadata/core-properties (built-in); 2 http://schemas.openxmlformats.org/officeDocument/2006/extended-properties (built-in); 3 http://schemas.microsoft.com/office/2006/coverPageProps (built-in); 4 https://ilang.ai/ns/chain/",
+  "word-sees-part.xml written: 664 chars from CustomXMLPart.XML, stored as UTF-8",
+  "SaveAs2 C:\\Users\\easts\\Projects\\ilang-spec\\products\\paper-chain\\records\\run-2026-12-09\\paper-sealed-min-after-word.docx FileFormat=12",
+  "Close(0)",
+  "Quit",
+  "output paper-sealed-min-after-word.docx 13908 bytes sha256 cd80cb5711d057ee13dea8b5a1b3af8927e485914f712d2ae0f91e2da0968f2c",
+  "input after the run sha256 464c620d8f5ca95cab571360c9954ca523b3a420d06b8ed271593d7d3e4b7410 (unchanged: True)",
+  "word-sees-part.xml parsed: root {https://ilang.ai/ns/chain/}ai.ilang.chain, text 555 bytes, identical to chain.txt: True; raw 666 bytes with 5 CRLF, LF-normalised 661 bytes sha256 d9b7190b29bfb637bbf998b3f14f3e8a34f234d25ba0718e4afd408595f23a5a",
+  "raw input customXml/item1.xml: 679 bytes sha256 cd8e2317efff66bf9a2af6b199d4848fa2ff8a3fec5312acb346ab4f1df8c6cf, CRLF 0, bare LF 6, declaration <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>",
+  "raw output customXml/item1.xml: 683 bytes sha256 ae1dae6e7e0119696a2ecdc4923cfd16f6d2da17b7cd973e7fdcf977c3ea1f2c, CRLF 5, bare LF 0, declaration <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>",
+  "python -X utf8 c7_min_docx.py read paper-sealed-min-after-word.docx c7_readback_after-word.chain.txt -> exit 0",
+  "readback 555 bytes sha256 221b2c13a0126645f9af06de98af2497a7574eb59c1f0ef5a33c3bbb07760fef | identical: True"
+ ],
+ "started_utc": "2026-12-09T14:34:27.468093+00:00",
+ "finished_utc": "2026-12-09T14:34:32.398505+00:00"
+}
