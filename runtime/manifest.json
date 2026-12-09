@@ -2,28 +2,28 @@
   "brand": "iLang",
   "runtime_schema": 1,
   "channel": "latest",
-  "version": "2026.12.08-38641e6f801b",
+  "version": "2026.12.09-5ff3100270f9",
   "bundle_url": "https://runtime.ilang.app/ilang-latest.md",
   "sha256_url": "https://runtime.ilang.app/ilang-latest.sha256",
   "source_repo": "https://github.com/ilang-ai/ilang-spec",
-  "source_commit": "ac3f0eeb3c0975acb25ba7ed1c52f556e9adb5e6",
-  "commit": "ac3f0eeb3c0975acb25ba7ed1c52f556e9adb5e6",
-  "updated_at": "2026-12-08T22:09:52-05:00",
+  "source_commit": "001f25bb06da56086679cfd808efd3ed4335aa8d",
+  "commit": "001f25bb06da56086679cfd808efd3ed4335aa8d",
+  "updated_at": "2026-12-09T01:33:52-05:00",
   "bundles": {
     "core": {
       "url": "https://runtime.ilang.app/ilang-latest.md",
-      "sha256": "38641e6f801b3097f5d14febce15594568a8d9c437f153c538db4fd01850781d",
-      "bytes": 121873,
+      "sha256": "5ff3100270f9565ef5395bf5f4d6cfe580a06d8b2a7728eabc0fe856fd1e5673",
+      "bytes": 114103,
       "sources": [
-        "SPEC.md",
         "SPEC-v4.0-FINAL.md",
-        "SPEC-v5.0.md"
+        "SPEC-v5.0.md",
+        "SPEC.md"
       ]
     },
     "full": {
       "url": "https://runtime.ilang.app/ilang-full.md",
-      "sha256": "7b34ac672b6e4685e33a2ca2c61102b1a7e5c075ef07ca84a699e944a6a15387",
-      "bytes": 217238,
+      "sha256": "37cbb2e57e67afe2a453118d4bf9840de2a1d5f5e110d963e091dbe5ff50d2ac",
+      "bytes": 210226,
       "sources": [
         "SPEC.md",
         "SPEC-v4.0-FINAL.md",
@@ -32,7 +32,7 @@
     },
     "media": {
       "url": "https://runtime.ilang.app/ilang-media-latest.md",
-      "sha256": "bb4fcb56a65204b7e3fef4f00f681428b202fac052c7294b9d40d1fbe659b889",
+      "sha256": "cd0075e84b4b45a5a6c1d222e82fc72ecd7f99dbd1ad57cc33dc87d2149f6d47",
       "bytes": 64108,
       "sources": [
         "SPEC-v4.1-MEDIA-PROFILE.md",
@@ -40,5 +40,5 @@
       ]
     }
   },
-  "pinned": "https://runtime.ilang.app/versions/2026.12.08-38641e6f801b/manifest.json"
+  "pinned": "https://runtime.ilang.app/versions/2026.12.09-5ff3100270f9/manifest.json"
 }

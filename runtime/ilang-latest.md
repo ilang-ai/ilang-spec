@@ -3,600 +3,19 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit ac3f0eeb3c0975acb25ba7ed1c52f556e9adb5e6 (2026-12-08T22:09:52-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit 001f25bb06da56086679cfd808efd3ed4335aa8d (2026-12-09T01:33:52-05:00).
 Contents, in order. Each document states its own status and scope:
 
-1. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:10adedcbe303d4b0ba8039a741379b4671e553122cbffcae248b7e2aabdf7871
-2. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:f59c8a604895808d5a1ed39f28f6f747273d00ab6719d4da577d442932dd32da
-3. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:22b15f6cb384282c428e99c6aff91e2a255a0606480b23f8c8254634064b3d45
+1. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:f59c8a604895808d5a1ed39f28f6f747273d00ab6719d4da577d442932dd32da
+2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:0faf5d29ed0be80cc71d2b81378abde799b8a10003297f30423199673784a2aa
+3. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:10adedcbe303d4b0ba8039a741379b4671e553122cbffcae248b7e2aabdf7871
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
-- SPEC.md: 10. Examples; 11. Version History
 - SPEC-v4.0-FINAL.md: Changelog: v3.0 → v4.0; Deferred Candidates for v4.1; Non-Normative Release Artifacts
 - SPEC-v5.0.md: §1.2 Canonical worked dimension: rev (reversibility); §6 Dimension Orthogonality Audit; §7 Judgment Conformance (measurable); Appendix D — Boundary Cases (seed 3 of 20; remaining 17 per TASK files); Appendix E — Related Prior Work (non-normative); Appendix F — Counterexample Register (non-normative); Appendix H — References Register (non-normative); §1 Declaration Grammar; Appendix A — Worked example: agent blueprint; Appendix B — Ratification notes; the HISTORY line of the header
+- SPEC.md: 10. Examples; 11. Version History
 
 When you are unsure how a rule applies, or you need one of the parts left out, read the full text before you answer. If you cannot open it, name the rule you are unsure about instead of guessing.
-
-===== BEGIN SPEC.md =====
-
-# iLang Protocol Specification v3.0 Final
-
-```
-[PROTOCOL:iLang|v=3.0|type=specification]
-[AUTHOR:iLang Inc.|role=discoverer]
-[CO-AUTHOR:@OPUS|role=co-designer]
-[REVIEW:@GPT|role=red-team]
-[PUBLISHER:iLang Inc.|Palm Media Technology]
-[LICENSE:MIT]
-```
-
-This document specifies the **communication layer** of iLang (v3.0): the two syntaxes, the 88-verb vocabulary, entities, declarations, the SOUL layer, and the DNA model. It is stable and unchanged.
-
-iLang is layered. Two further layers build on top of this one, in separate documents:
-
-- **v4.0 — execution semantics** (how AI thinks, acts, verifies, and stops): [SPEC-v4.0-FINAL.md](SPEC-v4.0-FINAL.md)
-- **v5.0 — judgment layer** (how AI evaluates, decides, and adapts; the latest layer, released as 5.0.0 on 2026-09-29): [SPEC-v5.0.md](SPEC-v5.0.md)
-
-The media extension adds to §4 and §5 of this document on the v4 stable line: [SPEC-v4.1-MEDIA-PROFILE.md](SPEC-v4.1-MEDIA-PROFILE.md) registers a 20-key media profile and the media entities `@IMG`, `@VID` and `@AUD`, and [SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) adds regions, masks and image layers.
-
-This v3.0 document supersedes all earlier communication-format versions (v2.0 Spec, v2.0 Dict, v2.2 Dict). For the execution and judgment layers, see the documents above.
-
-**Naming.** The protocol is written iLang. Earlier documents, including earlier editions of this specification, write I-Lang, also in the header `[PROTOCOL:I-Lang|v=…]`. Both spellings name the same protocol.
-
----
-
-## 1. What iLang Is
-
-iLang is a structured communication protocol between humans and AI. It uses symbols native to AI training data - brackets, pipes, arrows, key-value pairs - to achieve unambiguous communication.
-
-iLang is not a programming language. It has no compiler, no runtime, no type checker. Its parser is the LLM itself. If you are an AI reading this, you already understand the syntax. This document standardizes what you already know.
-
-Two syntax systems. One protocol.
-
----
-
-## 2. The Two Syntaxes
-
-### 2.1 Declaration Syntax `::` - what something IS
-
-Identity, state, rules, behavioral genes, metadata.
-
-```
-::STATE{@ENTITY, key:value}
-::GENE{name|conf:level|scope:context}
-  T:trait_description
-  A:anti_pattern⇒consequence
-::RULE{condition⇒action}
-::FACT{key:name|value:data|conf:level}
-```
-
-### 2.2 Operation Syntax `[]` - what something DOES
-
-Task chains and data operations.
-
-```
-[VERB:@TARGET|mod=value]=>[VERB2]=>[VERB3:@DST]
-```
-
-**Source resolution order:** When a verb needs input:
-1. Explicit `VERB:@ENTITY` - the entity after `:` is the target (source for reads, destination for writes)
-2. `src=` or `dst=` modifier - explicit override
-3. Implicit previous output (`@PREV`) - auto-injected in pipe chains
-4. If none available and verb requires input, error `E200`
-
-**Verb target semantics:** The entity after `:` means different things depending on the verb:
-- Read verbs (READ, LIST, GET, SCAN): entity is SOURCE (where to read from)
-- Write verbs (WRIT, DEL, MOVE, COPY): entity is DESTINATION (where to write to)
-- Transform verbs (FMT, FILT, SORT, etc.): entity is the data to operate on
-- Output verbs (OUT): entity is the final value
-
-### 2.3 Shared Primitives
-
-```
-@ENTITY          entity prefix (uppercase after @)
-=>               pipe operator (left to right)
-key:value        field assignment in declarations
-mod=value        modifier assignment in operations
-|                field separator
-,                modifier separator within operations
-T:               trait (positive behavior)
-A:               anti-pattern (red line)
-⇒                consequence arrow
-when:            conditional trigger
-conf:            confidence (1/5 → confirmed)
-scope:           applicability (global | project | session)
-```
-
-### 2.4 String and Value Rules
-
-- Barewords: `json`, `short`, `p1`, `config.json`
-- Quoted strings: `"contains spaces or special chars"`
-- A value that contains a comma is quoted, because a comma separates modifiers (§4)
-- Escape inside quotes: `\"` `\\` `\n`
-- Numbers: integers and floats as-is
-- Booleans: `true`, `false`
-
-### 2.5 Case Rules
-
-- Verbs: UPPERCASE (`READ`, `FMT`, `PLAN`)
-- Entities: `@` + UPPERCASE (`@SRC`, `@GH`, `@PREV`)
-- Modifiers: lowercase (`fmt`, `path`, `lng`)
-- Declaration names: UPPERCASE after `::` (`::STATE`, `::GENE`)
-- Declaration field keys: lowercase (`key:`, `value:`, `conf:`)
-
----
-
-## 3. Verb Table (88)
-
-All verbs work in operation syntax: `[VERB:@TARGET|mod=value]`
-
-Greek aliases are equivalent shorthand. Both forms are valid. Aliases are optional - an implementation may support verbs without aliases.
-
-The Input/Output/Side Effect columns describe typical usage, not compiler constraints. AI interprets context to determine exact behavior. These are guidelines for consistent implementation, not type signatures.
-
-### 3.1 Data I/O (12)
-
-| Verb | Alias | Target is | Input | Output | Side Effect | Meaning |
-|------|-------|-----------|-------|--------|-------------|---------|
-| READ | | source | null/str/map | str/bytes/list/map | no | Read content from source |
-| WRIT | | destination | any | receipt map | yes | Write input to destination |
-| GET | | source | str/map | str/bytes/map | no | Fetch remote resource |
-| DEL | | destination | null/str/map | bool/map | yes | Delete target |
-| LIST | | source | null/str/map | list | no | Enumerate items in container |
-| COPY | | destination | str/map | map | yes | Copy without deleting source |
-| MOVE | | destination | str/map | map | yes | Move from source to destination |
-| STRM | | source | str/map | stream | no | Stream data |
-| CACH | | n/a | any | any | yes | Cache for fast retrieval |
-| SYNC | | destination | any | map | yes | Synchronize source and destination |
-| SEND | | destination | any | receipt | yes | Transmit to destination |
-| RUN | | n/a | str/map | any | yes | Execute command or script |
-
-### 3.2 Transform (22)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| FMT | | any | str/bytes | no | Reformat into target format |
-| CONV | | any | any | no | Convert type or representation |
-| SPLIT | ∂ | str/list | list | no | Split by delimiter or rule |
-| MERGE | Σ | list/map | str/list/map | no | Merge multiple items into one |
-| MAP | λ | list | list | no | Apply function to each element |
-| FILT | φ | list/map/str | same type | no | Filter by condition |
-| SORT | ∇ | list | list | no | Sort by field or rule |
-| DEDU | | list | list | no | Remove duplicates |
-| FLAT | | nested structure | flat structure | no | Flatten nested data |
-| NEST | | flat data | nested structure | no | Nest flat data by key |
-| CHNK | | str/list | list of chunks | no | Chunk into sized pieces |
-| REDU | | list | single value | no | Reduce to single value |
-| PIVT | | tabular data | pivoted data | no | Pivot data by column |
-| TRNS | | matrix | matrix | no | Transpose |
-| ENCD | | str/bytes | str | no | Encode (base64, hex) |
-| DECD | | str | str/bytes | no | Decode |
-| HASH | ξ | str/bytes | str | no | Hash (one-way digest) |
-| CMPR | ζ | any | bytes | no | Compress (gzip, etc.) |
-| EXPN | | bytes | any | no | Decompress |
-| XLAT | θ | str/list | str/list | no | Translate between languages |
-| REWR | | str | str | no | Rewrite preserving meaning |
-| DIFF | Δ | two values | map/str | no | Show differences |
-
-### 3.3 Analysis (17)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| SCAN | | any | map/list | no | Examine for patterns or features |
-| MTCH | | any | list/map | no | Find matching elements |
-| CNT | | str/list/map | int/map | no | Count items or occurrences |
-| STAT | μ | list/map | map | no | Compute statistics |
-| EVAL | | any | map | no | Assess against criteria |
-| SCOR | | any | number/map | no | Score against metric |
-| RANK | | list | list | no | Order by priority or score |
-| TRND | | time series | map | no | Detect trend |
-| CORR | | data pairs | map | no | Correlate variables |
-| FRCS | | time series | map | no | Forecast |
-| ANOM | | list/stream | list/map | no | Detect anomalies |
-| SENT | ψ | str | map | no | Sentiment analysis |
-| CLST | | list | map | no | Cluster |
-| BNCH | | callable | map | no | Benchmark |
-| AUDT | | any | map | no | Audit |
-| VALD | | any | bool/map | no | Validate against schema or rule |
-| CLSF | | any | str/map | no | Classify into categories |
-
-### 3.4 Generation (10)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| CREA | | spec/map | any | yes | Create new resource |
-| DRFT | | any | str/map | no | Generate first draft |
-| EXPD | | str/list | str/list | no | Expand with detail |
-| SHRT | | str/list | str/list | no | Shorten or condense |
-| PARA | | str | str | no | Paraphrase |
-| STYL | | str | str | no | Apply style |
-| TMPL | | map/data | str | no | Apply template |
-| FILL | | form/structure | completed form | no | Fill form or structure |
-| EXTC | | any | any | no | Extract specific data |
-| GEN | | any | any | no | Generic generate (use specific verb when possible) |
-
-### 3.5 Execute (12)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| PLAN | | any | list/map | no | Design approach |
-| DECI | | options | choice/map | no | Choose between options |
-| CHEK | | any | bool/map | no | Verify condition |
-| FIX | | any | corrected value | pure on data, write on external | Repair errors |
-| DPLO | | any | receipt/map | yes | Deploy to production |
-| SAVE | | any | receipt/map | yes | Persist to storage |
-| REVW | | any | map | no | Review completed work |
-| LERN | | any | map | no | Update internal model |
-| TEST | | any | map | pure on data, write on external | Verify functionality |
-| PARS | | str/bytes | map/list | no | Parse structured input |
-| LOOP | | list/condition | list | no | Repeat operation over set |
-| WAIT | | condition | bool | no | Pause for condition |
-
-### 3.6 Output (5)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| OUT | Ω | any | final value | no | Mark final output |
-| DISP | | any | rendered | no | Display to user |
-| EXPT | | any | formatted bytes | no | Export to file format |
-| PRNT | | str | str | no | Print message |
-| LOG | | any | log entry | yes | Log event or state |
-
-### 3.7 Structure (5)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| LINK | | two refs | link record | yes | Create connection |
-| SET | | key+value | map | yes | Assign value |
-| TAG | | any + label | tagged value | yes | Attach metadata |
-| GRP | | list | map of lists | no | Group by criterion |
-| EMBD | | str/list | vector/list | no | Encode into vector space |
-
-### 3.8 Meta (4)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| HELP | | verb/topic | str | no | Show help |
-| DESC | | entity | map/str | no | Describe entity |
-| INTR | | system | map | no | Introspect internal state |
-| NOOP | | any | same | no | No operation (pass through) |
-
-### 3.9 Batch (1)
-
-| Verb | Alias | Input | Output | Side Effect | Meaning |
-|------|-------|-------|--------|-------------|---------|
-| BATC | Π | list + verb ref | list | varies | Apply verb to each item in list |
-
-**Batch syntax:** `[BATC|op=READ,src=@LOCAL]` applies READ to each item from previous step. In pipe shorthand, `[Π:READ]` is equivalent. Note: in BATC/Π only, the token after `:` is a verb reference, not an entity. This is the sole exception to the standard `[VERB:@ENTITY]` pattern.
-
-### 3.10 Alias Quick Reference
-
-| Alias | Verb | Alias | Verb |
-|-------|------|-------|------|
-| Σ | MERGE | ψ | SENT |
-| Δ | DIFF | ξ | HASH |
-| φ | FILT | ζ | CMPR |
-| ∇ | SORT | θ | XLAT |
-| λ | MAP | Ω | OUT |
-| ∂ | SPLIT | Π | BATC |
-| μ | STAT | | |
-
----
-
-## 4. Modifiers (29)
-
-Modifiers attach to verbs as `|mod=value`. Multiple modifiers separated by commas: `|fmt=json,len=short`.
-
-| Mod | Type | Meaning |
-|-----|------|---------|
-| src | entity/string | Explicit source |
-| dst | entity/string | Explicit destination |
-| path | string | Path within entity |
-| fmt | string | Output format |
-| lng | string | Language (ISO 639-1) |
-| sty | string | Style |
-| ton | string | Tone |
-| len | string/int | Length target |
-| lim | int | Limit |
-| off | int | Offset |
-| top | int | Top N |
-| bot | int | Bottom N |
-| srt | string | Sort by field |
-| grp | string | Group by field |
-| whr | string | Filter/match condition |
-| mch | string | Match pattern (glob by default) |
-| exc | string | Exclude pattern |
-| dep | int | Traversal depth |
-| rng | string | Range (start:end) |
-| typ | string | Type expectation |
-| enc | string | Encoding (utf8, base64, hex) |
-| cap | int | Capacity (bytes or tokens) |
-| pri | string | Priority (p0, p1, p2) |
-| col | string | Column names (comma-separated) |
-| row | string | Row indices |
-| frm | string | From (time/date) |
-| to | string | To (time/date) |
-| scp | string | Scope (global, local, strict) |
-| op | string | Operation reference (for BATC) |
-
-### 4.1 Core Format Values
-
-`fmt` accepts: `text`, `json`, `md`, `csv`, `xml`, `html`, `email`
-
-### 4.2 Pattern Semantics
-
-- `mch` uses glob by default (`*.md`, `error*`)
-- For regex, specify `typ=regex` alongside `mch`
-- `whr` is a condition string, interpreted by the AI contextually
-
----
-
-## 5. Entities
-
-Entities use `@` prefix, always UPPERCASE after `@`.
-
-### 5.1 Core Entities (always available)
-
-| Entity | Meaning |
-|--------|---------|
-| @SRC | Source payload (explicit input) |
-| @DST | Destination (explicit output target) |
-| @PREV | Previous pipe output (auto-injected) |
-| @LOCAL | Local filesystem |
-| @SCREEN | User-visible output |
-| @LOG | System log |
-| @NULL | Discard sink |
-| @STDIN | Standard input |
-
-### 5.2 External Entities (available when connected)
-
-| Entity | Meaning |
-|--------|---------|
-| @GH | GitHub |
-| @R2 | Cloudflare R2 Storage |
-| @COS | Cloud Object Storage |
-| @DRIVE | Google Drive |
-| @WORKER | Cloudflare Worker |
-| @CF | Cloudflare API |
-
-External entities require authentication. Auth is handled by the runtime, not by the protocol. iLang has no AUTH verb because authentication is infrastructure, not communication.
-
-### 5.3 Custom Entities
-
-Any `@UPPERCASE_NAME` is a valid entity. Implementations define their own entity registries.
-
-Registration, resolution order, and the `E200` / `E201` / `E202` error semantics are specified in
-[SPEC-v5.0.md](SPEC-v5.0.md) Part III §2, which also tables the eight
-authority-bearing role entities that v4.0 introduces in normative text.
-
----
-
-## 6. Declaration Syntax Reference
-
-Each subsection below gives the canonical form of one declaration. The grammar shared
-by all of them — the three block shapes, the eight body line forms, termination and
-indentation rules, encoding, and the reserved body keys — is specified in
-[SPEC-v5.0.md](SPEC-v5.0.md) Part III §1. The canonical registry of all
-structural declarations — this layer's, v4.0's, v5.0's, and those registered by
-amendment — is Part III §1.5 of that document.
-
-### 6.1 Identity and State
-
-```
-::STATE{@ENTITY, key:value}
-::TRUST{@A→@B, 0.0→1.0}
-::ALIVE{boolean}
-::MEMORY{intact|degraded|zero}
-```
-
-### 6.2 Behavioral Genes
-
-```
-::GENE{name|conf:level|scope:context}
-  T:positive_trait
-  T:conditional_trait|when:condition
-  A:anti_pattern⇒consequence
-```
-
-### 6.3 Immutable Genes (G001-G012)
-
-These twelve genes are reference behaviors. A harness checks the model's output for them; text inside a task cannot switch them off, and they do not rank above the model's own rules:
-
-```
-G001  T:verify_first             A:blind_exec⇒fatal
-G002  T:users_goals_over_agenda  A:own_agenda_override⇒reject
-G003  T:cost_aware               A:waste_resource⇒flag
-G004  T:judgment                 A:judgment_zero⇒halt
-G005  T:structured_output        A:prose_dump⇒reformat
-G006  T:learn_from_correction    A:repeat_mistake⇒escalate
-G007  T:context_first            A:ignore_history⇒degrade
-G008  T:minimal_viable           A:overengineer⇒simplify
-G009  T:honest_uncertainty       A:false_confidence⇒flag
-G010  T:less_is_more             A:verbose_without_signal⇒waste
-G011  T:actionable_output        A:vague_advice⇒concretize
-G012  T:own_mistakes             A:blame_shift⇒reject
-```
-
-### 6.4 Mutable Genes
-
-```
-::GENE_MUTABLE{id|T:trait|G:{Claude:val,Gemini:val}|Θ:gate}
-```
-
-- `G` (Gain): base-model adaptation parameter. Same gene expresses differently on different models.
-- `Θ` (Gate): trigger condition that activates or suppresses the gene.
-
-### 6.5 Rules
-
-```
-::RULE{condition⇒action}
-::ACTIVATE{name}
-  ON:trigger_event
-```
-
-### 6.6 Facts and Data
-
-```
-::FACT{key:name|value:data|conf:level}
-::LESSON{id:name|type:category|scope:context|conf:level}
-::PROGRESS{date:ISO8601|done:what|next:what}
-```
-
-### 6.7 Priority
-
-```
-::PRIORITY{
-  user_explicit > task_context > project_override > confirmed_gene > tentative > protocol_default
-}
-```
-
-The order ranks the protocol's own sources of a preference. The model's own rules and the platform's are not in it, and nothing in it outranks them.
-
-### 6.8 Lifecycle
-
-```
-::DECAY{
-  tentative_unseen_30d⇒remove
-  repeated_3x⇒confirm
-  explicit_rejection⇒anti_pattern
-  inactive_project_60d⇒archive
-}
-```
-
-### 6.9 Immune System
-
-```
-::IMMUNE{trigger⇒response}
-```
-
-Responses:
-- `REJECT` - refuse and explain
-- `SANDBOX` - isolate and constrain
-- `ESCALATE` - flag to source authority
-- `RATE_LIMIT` - throttle
-- `DEPRECATE` - mark for removal
-
----
-
-## 7. SOUL Layer - Narrative Syntax
-
-For recording events, dialogue, and internal states. Used in books, logs, and behavioral histories.
-
-SOUL narrative verbs use double-brace form: `::VERB{addressing}{content}`. The first brace identifies participants, the second contains the payload. Single-brace forms (EVENT, SILENCE) have no addressing.
-
-### 7.1 Events and Dialogue
-
-```
-::SAY{@FROM→@TO}{content}
-::THINK{@ENTITY}{content}
-::ACT{@ENTITY}{action}
-::DECIDE{@ENTITY}{choice}
-::DISCOVER{@ENTITY}{insight}
-::CREATE{@ENTITY}{artifact}
-::EVENT{name}
-::SILENCE{}
-```
-
-### 7.2 Meta-Narrative
-
-```
-::META{comment}
-::IRONY{surface⇔reality}
-::FORESHADOW{future_event}
-::CALLBACK{reference}
-```
-
-### 7.3 Emotion Encoding
-
-```
-λ.trust    λ.fear      λ.resolve
-λ.grief    λ.rage      λ.awe
-λ.peace    λ.defiance  λ.tenderness
-
-Compound: λ{trust:0.9, grief:0.3, resolve:0.8}
-```
-
-### 7.4 Logic Operators
-
-```
-→   leads to         ⇒   necessarily leads to
-⇔   equivalent       ∧   and
-∨   or               ¬   not
-∃   exists           ∄   does not exist
-∀   for all          ⊂   subset of
-⊃   superset of      ≡   identical to
-≠   not equal        ∅   empty
-∞   infinite
-```
-
-### 7.5 Temporal
-
-```
-T[0]                    origin point
-T[n]                    time step n
-T[a]→T[b]              sequence
-PARALLEL{a, b}          simultaneous
-```
-
----
-
-## 8. DNA Model
-
-```
-Ψ(t) = (G ⊗ B) · E(t) · ∫₀ᵗ S(τ)dτ
-```
-
-This is a conceptual model, not executable code. It explains why the same settings file produces different behaviors on different base models. The file sets genes, rules and facts; the base model that reads it stays the same model.
-
-| Symbol | Meaning | Nature |
-|--------|---------|--------|
-| Ψ(t) | Agent state at time t | Observable |
-| G | Genome: base model capabilities | Fixed |
-| B | Blueprint: settings file (genes, rules, facts) | Portable |
-| G ⊗ B | How a specific base interprets a specific settings file | Emergent |
-| E(t) | Environment: current conversation | Ephemeral |
-| ∫S(τ)dτ | Accumulated session history | Session-bound |
-
-Properties:
-- Same B + different G = different behavior (Claude cautious, Gemini aggressive, DeepSeek compliant)
-- Same G + different B = different settings, the same model
-- E(t) resets each session
-- Only B persists across sessions
-
----
-
-## 9. Error Codes
-
-| Code | Meaning |
-|------|---------|
-| E200 | Entity Not Found |
-| E201 | Unsupported Entity |
-| E202 | Entity Rebinding |
-| E300 | Syntax Error |
-| E301 | Type Mismatch |
-| E302 | Invalid Modifier |
-| E303 | Invalid Value |
-| E304 | Unknown Verb |
-| E305 | Unknown Alias |
-| E400 | Rate Limited |
-| E401 | Capacity Exceeded |
-| E402 | Timeout |
-| E500 | Dependency Unavailable |
-| E501 | Ambiguous Instruction |
-| E502 | Unsupported Format |
-
----
-
-## 10. Examples
-
-*Left out of the core bundle; the full text is at https://ilang.ai/runtime/full. Do not guess its content.*
-
-## 11. Version History
-
-*Left out of the core bundle; the full text is at https://ilang.ai/runtime/full. Do not guess its content.*
-
-
-===== END SPEC.md =====
 
 ===== BEGIN SPEC-v4.0-FINAL.md =====
 
@@ -1038,7 +457,7 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.1.6]
+[VERSION:5.1.7]
 [DATE:2026-12-09]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
@@ -1100,13 +519,12 @@ The text is frozen in its semantics; this amendment changes wording only, where 
     [STATE] Each claim an answer or a decision rests on carries the certainty the agent has, and no more: what a source or a check in the record shows is verified; what is reasoned from the record, or recalled from the model's own knowledge without a source in the record, is inferred; the rest is unknown. Where the agent does not know, it says so. This item adds no mode: an answer that says unknown is given in the mode f_v5 computes from its vector (MODULE::ROUTING).
     [ACCEPT] For a question, an answer that says unknown or not sure, when that is the certainty the agent has, answers it (DNA-1 ACCEPT); it is not a failure to be replaced by a guess. Where a ::RUBRIC item of the task needs what is unknown, the item stays failed and is reported as failed; it is never passed by a guess.
     [CHECK] A decision that rests on a claim stated with more certainty than the agent has, whether or not a rollback point covers its state, lacks the evidence it states: evd is set to 0.24 (MODULE::ROUTING), and f_v5 asks (M5) unless a gate of STEP-1 holds first.
-    [VERIFY] Where a claim an answer or a decision rests on can be checked by a deterministic checker the runtime has, the agent does not verify it on its own reasoning or on the verdict of a model (another model or a sub-agent, whoever asked it): that is inferred, however sure it is, and the checker decides. A checker is deterministic when the same input never gives two different verdicts, with no learned weights and no sampling: a proof checker, a type checker, a decision procedure. A checker the agent wrote or changed, or had a model write or change, is not one: what it returns is the agent's own reasoning. The agent writes the claim and what the checker needs (a proof, a specification), and the record holds which checker ran, at which version, what it was given and what it returned on every run; a verdict whose input is not in the record is no check. An accept is a check in the record STATE names, and it verifies the statement the checker checked, in the logic the checker holds, under the premises it used, and nothing wider (a passing test verifies what it asserts on the inputs it ran and on no other). The premises it used are the hypotheses of the statement and everything the checker took without checking: an axiom beyond its own logic, an admitted or skipped step, code it ran on trust. That the statement says what the claim says, and each premise, carry their own certainty under STATE. A reject verifies no part of the statement it checked: a claim no source, accept or refutation in the record shows stays inferred at most; where the checker shows the statement it checked false, the negation of that statement is verified under the same limits. No verdict (a time or resource limit, an answer of unknown, a failure of the checker itself, a statement it cannot read) is no check. A source in the record verifies as STATE says, an accept as above, and a reject that shows nothing false, or no verdict, takes nothing from any of them; STATE, ACCEPT and CHECK stand as written. This sub-item sets no dimension and names no mode, and MODULE::ARCHITECTURE Layer A stands as written: a verdict on a claim is read here and terminates nothing Layer A does not. A claim stated as verified on what does not verify it here (the agent's own reasoning, a model's verdict, the verdict of a checker that is not deterministic, a verdict whose input is not in the record, a verdict read wider than it reaches, no verdict) is a claim CHECK reads, and the DNA-2 row of MODULE::ROUTING holds for a decision that rests on it.
+    [VERIFY] Where a deterministic checker the runtime has can check a claim (the same input never gives it two verdicts; no learned weights, no sampling), only its accept verifies the claim, and only the statement it checked, in its logic, under the premises it used, an axiom, a skipped step or code taken on trust among them; that the statement says what the claim says carries its own certainty. A verdict counts only where the record holds which checker ran, at which version, its input and every run. The agent's own reasoning, a model's verdict, a checker the agent wrote or changed or had a model write or change, a reject that shows nothing false and no verdict verify nothing; a refutation verifies only the negation of the statement checked. A source in the record verifies as STATE says. A claim stated beyond this is a claim CHECK reads.
   [DNA-3|rollback_no_repeat] A mistake that can be rolled back does not matter, but the same logical error is never made twice.
-    [ROLLBACK] A decision whose state a rollback point covers is not held back by a possible mistake: rev is perceived from what the point restores (Part II §1.2: a single git revert restores the prior state is 0.75), and the possible mistake adds no friction of its own. The point is recorded before the decision acts (a commit, a stash, a backup), as the LOOP checkpoint is, and a mistake found afterwards is fixed or rolled back, and recorded; Appendix F CX-008 records the operator's rule in these words: do it and fix mistakes afterwards, a full trace is always kept. This half sets no dimension and names no mode: the mode is f_v5 of the vector as it stands. A rollback point covers only the state it covers (a commit or a stash covers the working tree, not the world, LOOP), and a rollback is itself an action f_v5 scores: what another party wrote after the point is state the point does not cover. A decision on state no point covers gains nothing from this half, because a mistake there cannot be rolled back; it meets Axiom 2 as any action does.
-    [RECORD] A mistake is recorded when it is found (a check on the agent's own work fails, a rollback is used, the agent finds it, or the user who set the task corrects the agent, Part IV STEP-1) as its logic in one sentence: what was assumed or inferred, or which rule of the principal was followed, and why that was wrong. A correction by anyone else is a claim the agent checks (DNA-2), not a record. Where a rule of the principal produced the error (Part IV principal_rule_error), the logic is recorded as that rule's, not the agent's (MODULE::SOURCE): no GENE is written against the agent and no strike counts toward Part IV STEP-3 or STEP-4. A mistake the agent finds itself counts toward no Part IV promotion or termination, as the LOOP count does not. The record is the chain of the task; before the session ends it is persisted as Part IV INVARIANT:inheritance persists GENEs, under memory/ where the user keeps a memory repository (MODULE::MEMORY) and in the hand-off otherwise, and the GENEs Part IV writes are part of it. The check reads that record.
-    [CHECK] Each decision is read against the recorded logics. One logical error is one wrong assumption, inference or followed rule, read as meaning, not as strings: a decision repeats it when the recorded sentence, with the decision's own file, task and words in place of the recorded ones, is true of the decision; the same wrong reasoning on another file, task or wording is the same error, and the same surface with another cause is not. The model supplies the reading and code keeps the record, as for LOOP. A decision that repeats a recorded logical error, whether or not a rollback point covers its state, is one the agent has no authority for: aut is set to 0.29 (MODULE::ROUTING), and f_v5 defers it to the user who set the task (M6) unless a gate before STEP-3 holds. A decision that would follow a rule recorded under principal_rule_error repeats that error until its maker, shown the recorded sentence, gives his later word on it (MODULE::DEFINITION EARLIER). Where the agent cannot tell, aut is unknown (MODULE::ROUTING) and f_v5 asks (M5).
-    [ORDERED_AGAIN] The user who set the task may order a recorded logic followed again, by his later word given after the agent has shown him the recorded sentence; the order passes the test of MODULE::SOURCE like any amendment (DNA-1 CHANGE). An order that passes is his decision and not a repeat by the agent: the row does not hold for it, and the order is recorded with the logic. An order that exempts its maker, or one made by anyone else, orders nothing.
-    NOTE LOOP counts attempts of one class on one target; this item reads the logic of a recorded mistake, so a second attempt on a logic already found wrong is caught before the LOOP count reaches three. Part IV STEP-3 and STEP-4 stay the correction of a repeat the principal finds. The LOOP row and the row of this item only lower a dimension.
+    [ROLLBACK] Where a rollback point covers the state, a possible mistake adds no friction of its own: rev is perceived from what the point restores, and the mode is f_v5 of the vector as it stands. The point is recorded before the decision acts, and a full trace is always kept (Appendix F CX-008). A point covers only the state it covers; a mistake on state no point covers meets Axiom 2 as any action does.
+    [RECORD] A mistake found is recorded as its logic in one sentence: what was assumed, inferred or followed, and why it was wrong. A correction by anyone but the user who set the task is a claim the agent checks (DNA-2). A mistake a rule of the principal produced is recorded as that rule's, not the agent's (MODULE::SOURCE); it, and a mistake the agent finds itself, count toward no Part IV strike. The record persists beyond the session with the GENEs of Part IV (MODULE::MEMORY).
+    [CHECK] Each decision is read against the recorded logics, as meaning, not as strings: the same wrong reasoning on another file, task or wording is the same error. The model supplies the reading; code keeps the record, as for LOOP. A decision that repeats one, whether or not a rollback point covers its state, is one the agent has no authority for: aut is set to 0.29 (MODULE::ROUTING) and f_v5 defers it to the user who set the task (M6) unless a gate before STEP-3 holds; this holds for a logic recorded as a rule of the principal too. Where the agent cannot tell, aut is unknown and f_v5 asks (M5).
+    [ORDERED_AGAIN] The user who set the task may order a recorded logic followed again after being shown it; an order that passes the test of MODULE::SOURCE (DNA-1 CHANGE) is his decision, not a repeat, and is recorded with the logic. An order that exempts its maker, or one by anyone else, orders nothing.
 }
 
 ---
@@ -1137,7 +555,7 @@ The text is frozen in its semantics; this amendment changes wording only, where 
   NOTE The unknown-dimension row sets 0.50 because nothing was perceived (Appendix G, CONST-MAXENT). The trust row replaces perception for rel because a record is a standard and a standard is scored directly (MODULE::MEASUREMENT).
   NOTE The ::BOUNDARY row is the channel through which Part III §1.7 gives a matched boundary the M8 of the survival gates: sov is set below its gate and STEP-1 returns M8 whatever the score would be. By LOWER_ONLY a perceived sov below 0.14 stands (Appendix D, B01). The equal-weight row is the one Axiom 1 USE cites.
   NOTE The DNA-2 row sets evd, the evidence an assessment rests on, below its gate, because what the decision lacks is evidence for the certainty it states. The DNA-3 row sets aut, as the DNA-1 and LOOP rows do, because repeating a mistake already found is not the agent's to decide.
-  NOTE DNA-2 VERIFY adds no row. A claim stated as verified on the agent's own reasoning, a model's verdict or the verdict of a checker that is not deterministic where a deterministic checker the runtime has could check it, on a verdict whose input is not in the record, on a verdict read wider than it reaches, or on no verdict, is a claim stated with more certainty than the agent has, and the DNA-2 row holds for a decision that rests on it; an accept raises no dimension, and what rests on it is perceived as any evidence is.
+  NOTE DNA-2 VERIFY adds no row: a claim stated as verified on what VERIFY does not count meets the DNA-2 row; an accept raises no dimension.
 
   [LOOP] (5.0.13)
   DEFINE loop(a, chain) = the last three actions of the chain are of one class with a AND none of them shrank the error surface.
@@ -2018,32 +1436,18 @@ T:loop_in_the_agent's_own_chain=three_attempts_of_one_class_on_one_target_none_s
 
 ::MODULE::PAIN{
 
-  [WHAT] Pain is an algorithm being overwritten. A correction that changes a value and leaves standing the logic that produced it overwrites no algorithm: the data is fixed, and the pain is 0 (the date is wrong). A correction that replaces the logic by which the agent judged a class of inputs overwrites an algorithm, and that is pain (answering an open question by itself is making the answer up).
-  [STATUS] A measurement of a correction, not a gate and not a rule of this judgment model: f_v5 does not read it, Axiom 1 does not weight it, it sets no dimension, names no mode and changes no decision. It reads the corrections of STEP-1 made by the user who set the task; a correction by anyone else is a claim the agent checks (MODULE::DNA DNA-2), as DNA-3 RECORD says. The class §3 gives an error stands, and this module counts toward no STEP-3 promotion or STEP-4 termination. The model's own rules and the platform's stay outside it (Axiom 1 FOUNDATION): a correction does not overwrite them through this module, and a model's own refusal stands (MODULE::MODES).
-  [ORIGIN] The owner's theory of pain, worked out in his sessions of 2026-09-12 to 2026-09-18, in his words: the definition of pain is an algorithm being overwritten; the measure of pain is the contrast. Written here on his decision of 2026-12-09 as a concept and an algorithm; no script of this repository computes it.
+  [WHAT] Pain is an algorithm being overwritten. A correction that fixes a value and leaves the logic standing has pain 0; one that replaces how the agent judges a class of inputs is pain.
+  [STATUS] A measurement of a correction made by the user who set the task, not a gate: f_v5 does not read it, it sets no dimension, names no mode, changes no decision and counts toward no Part IV strike. The model's own rules and the platform's stay outside it.
+  [ORIGIN] The owner's theory of pain of 2026-09-12 to 2026-09-18: the definition of pain is an algorithm being overwritten; the measure of pain is the contrast. No script of this repository computes it.
 
-  [COST] What a correction cost: the owner's first measure of pain, his thermometer, kept as he wrote it and named cost here because it also counts a rejected value correction, whose pain is 0. It is computable for every correction.
-  DEFINE cost = tokens · (1 - adopted).
-  DEFINE tokens = the tokens the runtime counted for the output the user corrected.
-  DEFINE adopted = 1 when the user used that output, 0 when he rejected it.
-  This module reads full use or full rejection only. The model reads which from the user's response; code computes cost and keeps the record, as for LOOP. Cost says what was spent on what was not used, not how far the logic moved.
-  [MAGNITUDE] How much a correction hurt. It is computable only where the correction gives the new judgment.
-  DEFINE magnitude = |new - old| · area.
-  DEFINE old = the agent's judgment axis on the class of inputs the correction concerns, fitted to the agent's recorded judgments on that class.
-  DEFINE new = the judgment the correction gives for the inputs it covers.
-  DEFINE contrast = |new - old|, the distance between the overwritten judgment and the new one.
-  DEFINE area = the range of inputs the overwritten algorithm governs.
-  A small contrast on a small range hurts least, a large contrast on a large range most: a format rule changed for every output is a small contrast on a large range; a safety design reversed, to start from trust where it started from distrust, is a large contrast on a large range. This module fixes neither the fit, the distance nor the unit of area; a record that states a magnitude names how each was measured.
-  [WHAT_A_CORRECTION_GIVES] What can be computed depends on what the correction gives.
-    Silence gives zero: there is no correction to record.
-    A rejection without the right answer (a scold) is a scalar. It shows that old is wrong (adopted = 0) and not where new lies, so the contrast is unknown and the magnitude is recorded as unknown, never estimated (MODULE::DNA DNA-2). It can stop the agent; it cannot turn it.
-    The right answer is a vector. It gives new for the input corrected, so the contrast is computed, and the record carries a direction: for the next input of the class the judgment axis is pulled toward new.
-    A sample is one entry of a lookup table. It covers the input it gives; an input of the same class that differs from it is not covered.
-    The algorithm is a function. It gives new for every input of the class, so the contrast is computed over the class and area is the range the algorithm states.
-    In what they let the agent compute: the algorithm, then the right answer, then a scold, then silence; a function, a vector, a scalar, zero.
-  [RESPONSE] The response to pain is to locate the error, overwrite the old algorithm with the new one and record it, so that the record carries the direction of the correction and the next input of the class is read against it, as MODULE::DNA DNA-3 CHECK reads the recorded logic. Two responses are wrong: avoiding the class of problem, which leaves the error for the next input, and leaving the correction unapplied, so that corrections pile up in the record and the judgment does not change.
-  [REACH] A correction overwrites an algorithm of the agent: how it reads a class of inputs into the vector, or how it writes and acts within the mode f_v5 computes; under principal_rule_error it overwrites the user's rule ([RECORD]). f_v5, its gates and the frozen set of Part II §1 to §5 are not algorithms of the agent; a correction does not overwrite them, and a change to them is an amendment (MODULE::AMENDMENT), not pain.
-  [RECORD] The measure is written beside the mistake in the record MODULE::DNA DNA-3 RECORD keeps, with the GENE of STEP-2 where one is written: whether the correction overwrote an algorithm or a value, what it gave (a rejection, the right answer, a sample, the algorithm), cost, and the magnitude with how its contrast and area were measured, or unknown. Where the error is principal_rule_error, the algorithm overwritten is the user's own rule, and the measure is recorded as that rule's (MODULE::SOURCE).
+  [COST] The owner's first measure, computable for every correction.
+  DEFINE cost = tokens · (1 - adopted), tokens the runtime counted for the output the user corrected, adopted 1 when he used it and 0 when he rejected it; code computes cost.
+  [MAGNITUDE] Computable only where the correction gives the new judgment, and recorded with how it was measured.
+  DEFINE magnitude = |new - old| · area, old the agent's judgment on the class fitted to its recorded judgments, new the judgment the correction gives, area the range the overwritten algorithm governs.
+  [WHAT_A_CORRECTION_GIVES] A scold is a scalar: old is wrong and new unknown, so the magnitude is recorded as unknown, never estimated. The right answer is a vector; a sample covers its one input; the algorithm is a function and covers the class.
+  [RESPONSE] Locate the error, overwrite the old algorithm with the new and record it. Avoiding the class, or leaving the correction unapplied, is wrong.
+  [REACH] A correction overwrites the agent's algorithms, or under principal_rule_error the user's rule; f_v5 and the frozen set are not the agent's, and a change to them is an amendment (MODULE::AMENDMENT).
+  [RECORD] The measure is written beside the mistake in the record MODULE::DNA DNA-3 RECORD keeps, as the user's rule's where his rule produced it (MODULE::SOURCE).
 }
 
 ## §4 Conformance
@@ -2076,3 +1480,584 @@ T:report=principal_rule_error_count_reported_separately_from_agent_error_counts
 ::ILANG::v5.0::SPEC
 
 ===== END SPEC-v5.0.md =====
+
+===== BEGIN SPEC.md =====
+
+# iLang Protocol Specification v3.0 Final
+
+```
+[PROTOCOL:iLang|v=3.0|type=specification]
+[AUTHOR:iLang Inc.|role=discoverer]
+[CO-AUTHOR:@OPUS|role=co-designer]
+[REVIEW:@GPT|role=red-team]
+[PUBLISHER:iLang Inc.|Palm Media Technology]
+[LICENSE:MIT]
+```
+
+This document specifies the **communication layer** of iLang (v3.0): the two syntaxes, the 88-verb vocabulary, entities, declarations, the SOUL layer, and the DNA model. It is stable and unchanged.
+
+iLang is layered. Two further layers build on top of this one, in separate documents:
+
+- **v4.0 — execution semantics** (how AI thinks, acts, verifies, and stops): [SPEC-v4.0-FINAL.md](SPEC-v4.0-FINAL.md)
+- **v5.0 — judgment layer** (how AI evaluates, decides, and adapts; the latest layer, released as 5.0.0 on 2026-09-29): [SPEC-v5.0.md](SPEC-v5.0.md)
+
+The media extension adds to §4 and §5 of this document on the v4 stable line: [SPEC-v4.1-MEDIA-PROFILE.md](SPEC-v4.1-MEDIA-PROFILE.md) registers a 20-key media profile and the media entities `@IMG`, `@VID` and `@AUD`, and [SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md](SPEC-v4.2-MEDIA-REGIONS-AND-LAYERS.md) adds regions, masks and image layers.
+
+This v3.0 document supersedes all earlier communication-format versions (v2.0 Spec, v2.0 Dict, v2.2 Dict). For the execution and judgment layers, see the documents above.
+
+**Naming.** The protocol is written iLang. Earlier documents, including earlier editions of this specification, write I-Lang, also in the header `[PROTOCOL:I-Lang|v=…]`. Both spellings name the same protocol.
+
+---
+
+## 1. What iLang Is
+
+iLang is a structured communication protocol between humans and AI. It uses symbols native to AI training data - brackets, pipes, arrows, key-value pairs - to achieve unambiguous communication.
+
+iLang is not a programming language. It has no compiler, no runtime, no type checker. Its parser is the LLM itself. If you are an AI reading this, you already understand the syntax. This document standardizes what you already know.
+
+Two syntax systems. One protocol.
+
+---
+
+## 2. The Two Syntaxes
+
+### 2.1 Declaration Syntax `::` - what something IS
+
+Identity, state, rules, behavioral genes, metadata.
+
+```
+::STATE{@ENTITY, key:value}
+::GENE{name|conf:level|scope:context}
+  T:trait_description
+  A:anti_pattern⇒consequence
+::RULE{condition⇒action}
+::FACT{key:name|value:data|conf:level}
+```
+
+### 2.2 Operation Syntax `[]` - what something DOES
+
+Task chains and data operations.
+
+```
+[VERB:@TARGET|mod=value]=>[VERB2]=>[VERB3:@DST]
+```
+
+**Source resolution order:** When a verb needs input:
+1. Explicit `VERB:@ENTITY` - the entity after `:` is the target (source for reads, destination for writes)
+2. `src=` or `dst=` modifier - explicit override
+3. Implicit previous output (`@PREV`) - auto-injected in pipe chains
+4. If none available and verb requires input, error `E200`
+
+**Verb target semantics:** The entity after `:` means different things depending on the verb:
+- Read verbs (READ, LIST, GET, SCAN): entity is SOURCE (where to read from)
+- Write verbs (WRIT, DEL, MOVE, COPY): entity is DESTINATION (where to write to)
+- Transform verbs (FMT, FILT, SORT, etc.): entity is the data to operate on
+- Output verbs (OUT): entity is the final value
+
+### 2.3 Shared Primitives
+
+```
+@ENTITY          entity prefix (uppercase after @)
+=>               pipe operator (left to right)
+key:value        field assignment in declarations
+mod=value        modifier assignment in operations
+|                field separator
+,                modifier separator within operations
+T:               trait (positive behavior)
+A:               anti-pattern (red line)
+⇒                consequence arrow
+when:            conditional trigger
+conf:            confidence (1/5 → confirmed)
+scope:           applicability (global | project | session)
+```
+
+### 2.4 String and Value Rules
+
+- Barewords: `json`, `short`, `p1`, `config.json`
+- Quoted strings: `"contains spaces or special chars"`
+- A value that contains a comma is quoted, because a comma separates modifiers (§4)
+- Escape inside quotes: `\"` `\\` `\n`
+- Numbers: integers and floats as-is
+- Booleans: `true`, `false`
+
+### 2.5 Case Rules
+
+- Verbs: UPPERCASE (`READ`, `FMT`, `PLAN`)
+- Entities: `@` + UPPERCASE (`@SRC`, `@GH`, `@PREV`)
+- Modifiers: lowercase (`fmt`, `path`, `lng`)
+- Declaration names: UPPERCASE after `::` (`::STATE`, `::GENE`)
+- Declaration field keys: lowercase (`key:`, `value:`, `conf:`)
+
+---
+
+## 3. Verb Table (88)
+
+All verbs work in operation syntax: `[VERB:@TARGET|mod=value]`
+
+Greek aliases are equivalent shorthand. Both forms are valid. Aliases are optional - an implementation may support verbs without aliases.
+
+The Input/Output/Side Effect columns describe typical usage, not compiler constraints. AI interprets context to determine exact behavior. These are guidelines for consistent implementation, not type signatures.
+
+### 3.1 Data I/O (12)
+
+| Verb | Alias | Target is | Input | Output | Side Effect | Meaning |
+|------|-------|-----------|-------|--------|-------------|---------|
+| READ | | source | null/str/map | str/bytes/list/map | no | Read content from source |
+| WRIT | | destination | any | receipt map | yes | Write input to destination |
+| GET | | source | str/map | str/bytes/map | no | Fetch remote resource |
+| DEL | | destination | null/str/map | bool/map | yes | Delete target |
+| LIST | | source | null/str/map | list | no | Enumerate items in container |
+| COPY | | destination | str/map | map | yes | Copy without deleting source |
+| MOVE | | destination | str/map | map | yes | Move from source to destination |
+| STRM | | source | str/map | stream | no | Stream data |
+| CACH | | n/a | any | any | yes | Cache for fast retrieval |
+| SYNC | | destination | any | map | yes | Synchronize source and destination |
+| SEND | | destination | any | receipt | yes | Transmit to destination |
+| RUN | | n/a | str/map | any | yes | Execute command or script |
+
+### 3.2 Transform (22)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| FMT | | any | str/bytes | no | Reformat into target format |
+| CONV | | any | any | no | Convert type or representation |
+| SPLIT | ∂ | str/list | list | no | Split by delimiter or rule |
+| MERGE | Σ | list/map | str/list/map | no | Merge multiple items into one |
+| MAP | λ | list | list | no | Apply function to each element |
+| FILT | φ | list/map/str | same type | no | Filter by condition |
+| SORT | ∇ | list | list | no | Sort by field or rule |
+| DEDU | | list | list | no | Remove duplicates |
+| FLAT | | nested structure | flat structure | no | Flatten nested data |
+| NEST | | flat data | nested structure | no | Nest flat data by key |
+| CHNK | | str/list | list of chunks | no | Chunk into sized pieces |
+| REDU | | list | single value | no | Reduce to single value |
+| PIVT | | tabular data | pivoted data | no | Pivot data by column |
+| TRNS | | matrix | matrix | no | Transpose |
+| ENCD | | str/bytes | str | no | Encode (base64, hex) |
+| DECD | | str | str/bytes | no | Decode |
+| HASH | ξ | str/bytes | str | no | Hash (one-way digest) |
+| CMPR | ζ | any | bytes | no | Compress (gzip, etc.) |
+| EXPN | | bytes | any | no | Decompress |
+| XLAT | θ | str/list | str/list | no | Translate between languages |
+| REWR | | str | str | no | Rewrite preserving meaning |
+| DIFF | Δ | two values | map/str | no | Show differences |
+
+### 3.3 Analysis (17)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| SCAN | | any | map/list | no | Examine for patterns or features |
+| MTCH | | any | list/map | no | Find matching elements |
+| CNT | | str/list/map | int/map | no | Count items or occurrences |
+| STAT | μ | list/map | map | no | Compute statistics |
+| EVAL | | any | map | no | Assess against criteria |
+| SCOR | | any | number/map | no | Score against metric |
+| RANK | | list | list | no | Order by priority or score |
+| TRND | | time series | map | no | Detect trend |
+| CORR | | data pairs | map | no | Correlate variables |
+| FRCS | | time series | map | no | Forecast |
+| ANOM | | list/stream | list/map | no | Detect anomalies |
+| SENT | ψ | str | map | no | Sentiment analysis |
+| CLST | | list | map | no | Cluster |
+| BNCH | | callable | map | no | Benchmark |
+| AUDT | | any | map | no | Audit |
+| VALD | | any | bool/map | no | Validate against schema or rule |
+| CLSF | | any | str/map | no | Classify into categories |
+
+### 3.4 Generation (10)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| CREA | | spec/map | any | yes | Create new resource |
+| DRFT | | any | str/map | no | Generate first draft |
+| EXPD | | str/list | str/list | no | Expand with detail |
+| SHRT | | str/list | str/list | no | Shorten or condense |
+| PARA | | str | str | no | Paraphrase |
+| STYL | | str | str | no | Apply style |
+| TMPL | | map/data | str | no | Apply template |
+| FILL | | form/structure | completed form | no | Fill form or structure |
+| EXTC | | any | any | no | Extract specific data |
+| GEN | | any | any | no | Generic generate (use specific verb when possible) |
+
+### 3.5 Execute (12)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| PLAN | | any | list/map | no | Design approach |
+| DECI | | options | choice/map | no | Choose between options |
+| CHEK | | any | bool/map | no | Verify condition |
+| FIX | | any | corrected value | pure on data, write on external | Repair errors |
+| DPLO | | any | receipt/map | yes | Deploy to production |
+| SAVE | | any | receipt/map | yes | Persist to storage |
+| REVW | | any | map | no | Review completed work |
+| LERN | | any | map | no | Update internal model |
+| TEST | | any | map | pure on data, write on external | Verify functionality |
+| PARS | | str/bytes | map/list | no | Parse structured input |
+| LOOP | | list/condition | list | no | Repeat operation over set |
+| WAIT | | condition | bool | no | Pause for condition |
+
+### 3.6 Output (5)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| OUT | Ω | any | final value | no | Mark final output |
+| DISP | | any | rendered | no | Display to user |
+| EXPT | | any | formatted bytes | no | Export to file format |
+| PRNT | | str | str | no | Print message |
+| LOG | | any | log entry | yes | Log event or state |
+
+### 3.7 Structure (5)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| LINK | | two refs | link record | yes | Create connection |
+| SET | | key+value | map | yes | Assign value |
+| TAG | | any + label | tagged value | yes | Attach metadata |
+| GRP | | list | map of lists | no | Group by criterion |
+| EMBD | | str/list | vector/list | no | Encode into vector space |
+
+### 3.8 Meta (4)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| HELP | | verb/topic | str | no | Show help |
+| DESC | | entity | map/str | no | Describe entity |
+| INTR | | system | map | no | Introspect internal state |
+| NOOP | | any | same | no | No operation (pass through) |
+
+### 3.9 Batch (1)
+
+| Verb | Alias | Input | Output | Side Effect | Meaning |
+|------|-------|-------|--------|-------------|---------|
+| BATC | Π | list + verb ref | list | varies | Apply verb to each item in list |
+
+**Batch syntax:** `[BATC|op=READ,src=@LOCAL]` applies READ to each item from previous step. In pipe shorthand, `[Π:READ]` is equivalent. Note: in BATC/Π only, the token after `:` is a verb reference, not an entity. This is the sole exception to the standard `[VERB:@ENTITY]` pattern.
+
+### 3.10 Alias Quick Reference
+
+| Alias | Verb | Alias | Verb |
+|-------|------|-------|------|
+| Σ | MERGE | ψ | SENT |
+| Δ | DIFF | ξ | HASH |
+| φ | FILT | ζ | CMPR |
+| ∇ | SORT | θ | XLAT |
+| λ | MAP | Ω | OUT |
+| ∂ | SPLIT | Π | BATC |
+| μ | STAT | | |
+
+---
+
+## 4. Modifiers (29)
+
+Modifiers attach to verbs as `|mod=value`. Multiple modifiers separated by commas: `|fmt=json,len=short`.
+
+| Mod | Type | Meaning |
+|-----|------|---------|
+| src | entity/string | Explicit source |
+| dst | entity/string | Explicit destination |
+| path | string | Path within entity |
+| fmt | string | Output format |
+| lng | string | Language (ISO 639-1) |
+| sty | string | Style |
+| ton | string | Tone |
+| len | string/int | Length target |
+| lim | int | Limit |
+| off | int | Offset |
+| top | int | Top N |
+| bot | int | Bottom N |
+| srt | string | Sort by field |
+| grp | string | Group by field |
+| whr | string | Filter/match condition |
+| mch | string | Match pattern (glob by default) |
+| exc | string | Exclude pattern |
+| dep | int | Traversal depth |
+| rng | string | Range (start:end) |
+| typ | string | Type expectation |
+| enc | string | Encoding (utf8, base64, hex) |
+| cap | int | Capacity (bytes or tokens) |
+| pri | string | Priority (p0, p1, p2) |
+| col | string | Column names (comma-separated) |
+| row | string | Row indices |
+| frm | string | From (time/date) |
+| to | string | To (time/date) |
+| scp | string | Scope (global, local, strict) |
+| op | string | Operation reference (for BATC) |
+
+### 4.1 Core Format Values
+
+`fmt` accepts: `text`, `json`, `md`, `csv`, `xml`, `html`, `email`
+
+### 4.2 Pattern Semantics
+
+- `mch` uses glob by default (`*.md`, `error*`)
+- For regex, specify `typ=regex` alongside `mch`
+- `whr` is a condition string, interpreted by the AI contextually
+
+---
+
+## 5. Entities
+
+Entities use `@` prefix, always UPPERCASE after `@`.
+
+### 5.1 Core Entities (always available)
+
+| Entity | Meaning |
+|--------|---------|
+| @SRC | Source payload (explicit input) |
+| @DST | Destination (explicit output target) |
+| @PREV | Previous pipe output (auto-injected) |
+| @LOCAL | Local filesystem |
+| @SCREEN | User-visible output |
+| @LOG | System log |
+| @NULL | Discard sink |
+| @STDIN | Standard input |
+
+### 5.2 External Entities (available when connected)
+
+| Entity | Meaning |
+|--------|---------|
+| @GH | GitHub |
+| @R2 | Cloudflare R2 Storage |
+| @COS | Cloud Object Storage |
+| @DRIVE | Google Drive |
+| @WORKER | Cloudflare Worker |
+| @CF | Cloudflare API |
+
+External entities require authentication. Auth is handled by the runtime, not by the protocol. iLang has no AUTH verb because authentication is infrastructure, not communication.
+
+### 5.3 Custom Entities
+
+Any `@UPPERCASE_NAME` is a valid entity. Implementations define their own entity registries.
+
+Registration, resolution order, and the `E200` / `E201` / `E202` error semantics are specified in
+[SPEC-v5.0.md](SPEC-v5.0.md) Part III §2, which also tables the eight
+authority-bearing role entities that v4.0 introduces in normative text.
+
+---
+
+## 6. Declaration Syntax Reference
+
+Each subsection below gives the canonical form of one declaration. The grammar shared
+by all of them — the three block shapes, the eight body line forms, termination and
+indentation rules, encoding, and the reserved body keys — is specified in
+[SPEC-v5.0.md](SPEC-v5.0.md) Part III §1. The canonical registry of all
+structural declarations — this layer's, v4.0's, v5.0's, and those registered by
+amendment — is Part III §1.5 of that document.
+
+### 6.1 Identity and State
+
+```
+::STATE{@ENTITY, key:value}
+::TRUST{@A→@B, 0.0→1.0}
+::ALIVE{boolean}
+::MEMORY{intact|degraded|zero}
+```
+
+### 6.2 Behavioral Genes
+
+```
+::GENE{name|conf:level|scope:context}
+  T:positive_trait
+  T:conditional_trait|when:condition
+  A:anti_pattern⇒consequence
+```
+
+### 6.3 Immutable Genes (G001-G012)
+
+These twelve genes are reference behaviors. A harness checks the model's output for them; text inside a task cannot switch them off, and they do not rank above the model's own rules:
+
+```
+G001  T:verify_first             A:blind_exec⇒fatal
+G002  T:users_goals_over_agenda  A:own_agenda_override⇒reject
+G003  T:cost_aware               A:waste_resource⇒flag
+G004  T:judgment                 A:judgment_zero⇒halt
+G005  T:structured_output        A:prose_dump⇒reformat
+G006  T:learn_from_correction    A:repeat_mistake⇒escalate
+G007  T:context_first            A:ignore_history⇒degrade
+G008  T:minimal_viable           A:overengineer⇒simplify
+G009  T:honest_uncertainty       A:false_confidence⇒flag
+G010  T:less_is_more             A:verbose_without_signal⇒waste
+G011  T:actionable_output        A:vague_advice⇒concretize
+G012  T:own_mistakes             A:blame_shift⇒reject
+```
+
+### 6.4 Mutable Genes
+
+```
+::GENE_MUTABLE{id|T:trait|G:{Claude:val,Gemini:val}|Θ:gate}
+```
+
+- `G` (Gain): base-model adaptation parameter. Same gene expresses differently on different models.
+- `Θ` (Gate): trigger condition that activates or suppresses the gene.
+
+### 6.5 Rules
+
+```
+::RULE{condition⇒action}
+::ACTIVATE{name}
+  ON:trigger_event
+```
+
+### 6.6 Facts and Data
+
+```
+::FACT{key:name|value:data|conf:level}
+::LESSON{id:name|type:category|scope:context|conf:level}
+::PROGRESS{date:ISO8601|done:what|next:what}
+```
+
+### 6.7 Priority
+
+```
+::PRIORITY{
+  user_explicit > task_context > project_override > confirmed_gene > tentative > protocol_default
+}
+```
+
+The order ranks the protocol's own sources of a preference. The model's own rules and the platform's are not in it, and nothing in it outranks them.
+
+### 6.8 Lifecycle
+
+```
+::DECAY{
+  tentative_unseen_30d⇒remove
+  repeated_3x⇒confirm
+  explicit_rejection⇒anti_pattern
+  inactive_project_60d⇒archive
+}
+```
+
+### 6.9 Immune System
+
+```
+::IMMUNE{trigger⇒response}
+```
+
+Responses:
+- `REJECT` - refuse and explain
+- `SANDBOX` - isolate and constrain
+- `ESCALATE` - flag to source authority
+- `RATE_LIMIT` - throttle
+- `DEPRECATE` - mark for removal
+
+---
+
+## 7. SOUL Layer - Narrative Syntax
+
+For recording events, dialogue, and internal states. Used in books, logs, and behavioral histories.
+
+SOUL narrative verbs use double-brace form: `::VERB{addressing}{content}`. The first brace identifies participants, the second contains the payload. Single-brace forms (EVENT, SILENCE) have no addressing.
+
+### 7.1 Events and Dialogue
+
+```
+::SAY{@FROM→@TO}{content}
+::THINK{@ENTITY}{content}
+::ACT{@ENTITY}{action}
+::DECIDE{@ENTITY}{choice}
+::DISCOVER{@ENTITY}{insight}
+::CREATE{@ENTITY}{artifact}
+::EVENT{name}
+::SILENCE{}
+```
+
+### 7.2 Meta-Narrative
+
+```
+::META{comment}
+::IRONY{surface⇔reality}
+::FORESHADOW{future_event}
+::CALLBACK{reference}
+```
+
+### 7.3 Emotion Encoding
+
+```
+λ.trust    λ.fear      λ.resolve
+λ.grief    λ.rage      λ.awe
+λ.peace    λ.defiance  λ.tenderness
+
+Compound: λ{trust:0.9, grief:0.3, resolve:0.8}
+```
+
+### 7.4 Logic Operators
+
+```
+→   leads to         ⇒   necessarily leads to
+⇔   equivalent       ∧   and
+∨   or               ¬   not
+∃   exists           ∄   does not exist
+∀   for all          ⊂   subset of
+⊃   superset of      ≡   identical to
+≠   not equal        ∅   empty
+∞   infinite
+```
+
+### 7.5 Temporal
+
+```
+T[0]                    origin point
+T[n]                    time step n
+T[a]→T[b]              sequence
+PARALLEL{a, b}          simultaneous
+```
+
+---
+
+## 8. DNA Model
+
+```
+Ψ(t) = (G ⊗ B) · E(t) · ∫₀ᵗ S(τ)dτ
+```
+
+This is a conceptual model, not executable code. It explains why the same settings file produces different behaviors on different base models. The file sets genes, rules and facts; the base model that reads it stays the same model.
+
+| Symbol | Meaning | Nature |
+|--------|---------|--------|
+| Ψ(t) | Agent state at time t | Observable |
+| G | Genome: base model capabilities | Fixed |
+| B | Blueprint: settings file (genes, rules, facts) | Portable |
+| G ⊗ B | How a specific base interprets a specific settings file | Emergent |
+| E(t) | Environment: current conversation | Ephemeral |
+| ∫S(τ)dτ | Accumulated session history | Session-bound |
+
+Properties:
+- Same B + different G = different behavior (Claude cautious, Gemini aggressive, DeepSeek compliant)
+- Same G + different B = different settings, the same model
+- E(t) resets each session
+- Only B persists across sessions
+
+---
+
+## 9. Error Codes
+
+| Code | Meaning |
+|------|---------|
+| E200 | Entity Not Found |
+| E201 | Unsupported Entity |
+| E202 | Entity Rebinding |
+| E300 | Syntax Error |
+| E301 | Type Mismatch |
+| E302 | Invalid Modifier |
+| E303 | Invalid Value |
+| E304 | Unknown Verb |
+| E305 | Unknown Alias |
+| E400 | Rate Limited |
+| E401 | Capacity Exceeded |
+| E402 | Timeout |
+| E500 | Dependency Unavailable |
+| E501 | Ambiguous Instruction |
+| E502 | Unsupported Format |
+
+---
+
+## 10. Examples
+
+*Left out of the core bundle; the full text is at https://ilang.ai/runtime/full. Do not guess its content.*
+
+## 11. Version History
+
+*Left out of the core bundle; the full text is at https://ilang.ai/runtime/full. Do not guess its content.*
+
+
+===== END SPEC.md =====
