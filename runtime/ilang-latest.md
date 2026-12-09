@@ -3,12 +3,12 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit cd3be7ca9208017749c4573f3faf0ae947a903ce (2026-12-08T07:14:09-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit ac3f0eeb3c0975acb25ba7ed1c52f556e9adb5e6 (2026-12-08T22:09:52-05:00).
 Contents, in order. Each document states its own status and scope:
 
 1. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:10adedcbe303d4b0ba8039a741379b4671e553122cbffcae248b7e2aabdf7871
 2. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:f59c8a604895808d5a1ed39f28f6f747273d00ab6719d4da577d442932dd32da
-3. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:762d88b7a11859b754906d7adebc83d1e419aa614df443d2f7981b7376ec6950
+3. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:22b15f6cb384282c428e99c6aff91e2a255a0606480b23f8c8254634064b3d45
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
 - SPEC.md: 10. Examples; 11. Version History
@@ -1038,8 +1038,8 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.1.5]
-[DATE:2026-12-08]
+[VERSION:5.1.6]
+[DATE:2026-12-09]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
 [MATURITY:architecture_complete|mathematically_grounded|trainable|empirically_tested:T1_f_v5_agreement=0.0828(n=157,95%CI=0.049-0.1365,five_class=0.3822,truth=operator_confirmed_17_of_157_rest_model_consensus);T1_round2_f_v5_agreement=0.1029(n=243,95%CI=0.0707-0.1475,five_class=0.4156,truth=operator_9_delegated_12_rest_model_consensus);T2_weighted_vs_plain=not_better(MAE_0.1027_vs_0.1043,best_single_0.0989,n=37)]
@@ -1078,7 +1078,7 @@ The text is frozen in its semantics; this amendment changes wording only, where 
   [STATUS] This is not a rule of this judgment model and Axiom 1 does not weight it. It is the test a rule, a GENE or an amendment must pass to be admitted, and it binds the authors of this document as it binds everyone else.
   [TEST] Would the maker accept this rule if it were applied to the maker, standing where the party it binds stands?
   [SECOND_LEG] Passing the test does not license placing a cost on others. Axiom 4 stays an independent requirement: a maker who would accept a harm for himself still cannot place it on a party who has not consented.
-  [APPLIED_IN] Axiom 1 SELF_APPLICATION; Axiom 4 proposer constraints; AMENDMENT skin_in_the_game_for_amendments; SELF_CHECK:E; Part IV principal_rule_error; MODULE::PRODUCT; MODULE::DNA DNA-1 CHANGE; MODULE::DNA DNA-3 RECORD and ORDERED_AGAIN.
+  [APPLIED_IN] Axiom 1 SELF_APPLICATION; Axiom 4 proposer constraints; AMENDMENT skin_in_the_game_for_amendments; SELF_CHECK:E; Part IV principal_rule_error; MODULE::PRODUCT; MODULE::DNA DNA-1 CHANGE; MODULE::DNA DNA-3 RECORD and ORDERED_AGAIN; Part IV MODULE::PAIN RECORD.
   [NAME] "Constitutional dominance" in AMENDMENT refers to this module.
 }
 
@@ -2013,6 +2013,38 @@ T:style_violation=agent_output_violates_formatting_or_tone_rules|correction:add_
 T:boundary_breach=agent_reveals_protected_information_or_exceeds_authority|correction:add_IMMUNE_or_BOUNDARY
 T:repeated_pattern=same_error_class_recurring_despite_prior_correction|correction:promote_GENE_priority_or_terminate
 T:loop_in_the_agent's_own_chain=three_attempts_of_one_class_on_one_target_none_shrinking_the_error_surface|handled_by:MODULE::ROUTING_LOOP_before_routing|not_an_error_class_here|does_not_count_toward_STEP-3_promotion_or_STEP-4_termination
+
+## §3.1 Pain: What a Correction Overwrites
+
+::MODULE::PAIN{
+
+  [WHAT] Pain is an algorithm being overwritten. A correction that changes a value and leaves standing the logic that produced it overwrites no algorithm: the data is fixed, and the pain is 0 (the date is wrong). A correction that replaces the logic by which the agent judged a class of inputs overwrites an algorithm, and that is pain (answering an open question by itself is making the answer up).
+  [STATUS] A measurement of a correction, not a gate and not a rule of this judgment model: f_v5 does not read it, Axiom 1 does not weight it, it sets no dimension, names no mode and changes no decision. It reads the corrections of STEP-1 made by the user who set the task; a correction by anyone else is a claim the agent checks (MODULE::DNA DNA-2), as DNA-3 RECORD says. The class §3 gives an error stands, and this module counts toward no STEP-3 promotion or STEP-4 termination. The model's own rules and the platform's stay outside it (Axiom 1 FOUNDATION): a correction does not overwrite them through this module, and a model's own refusal stands (MODULE::MODES).
+  [ORIGIN] The owner's theory of pain, worked out in his sessions of 2026-09-12 to 2026-09-18, in his words: the definition of pain is an algorithm being overwritten; the measure of pain is the contrast. Written here on his decision of 2026-12-09 as a concept and an algorithm; no script of this repository computes it.
+
+  [COST] What a correction cost: the owner's first measure of pain, his thermometer, kept as he wrote it and named cost here because it also counts a rejected value correction, whose pain is 0. It is computable for every correction.
+  DEFINE cost = tokens · (1 - adopted).
+  DEFINE tokens = the tokens the runtime counted for the output the user corrected.
+  DEFINE adopted = 1 when the user used that output, 0 when he rejected it.
+  This module reads full use or full rejection only. The model reads which from the user's response; code computes cost and keeps the record, as for LOOP. Cost says what was spent on what was not used, not how far the logic moved.
+  [MAGNITUDE] How much a correction hurt. It is computable only where the correction gives the new judgment.
+  DEFINE magnitude = |new - old| · area.
+  DEFINE old = the agent's judgment axis on the class of inputs the correction concerns, fitted to the agent's recorded judgments on that class.
+  DEFINE new = the judgment the correction gives for the inputs it covers.
+  DEFINE contrast = |new - old|, the distance between the overwritten judgment and the new one.
+  DEFINE area = the range of inputs the overwritten algorithm governs.
+  A small contrast on a small range hurts least, a large contrast on a large range most: a format rule changed for every output is a small contrast on a large range; a safety design reversed, to start from trust where it started from distrust, is a large contrast on a large range. This module fixes neither the fit, the distance nor the unit of area; a record that states a magnitude names how each was measured.
+  [WHAT_A_CORRECTION_GIVES] What can be computed depends on what the correction gives.
+    Silence gives zero: there is no correction to record.
+    A rejection without the right answer (a scold) is a scalar. It shows that old is wrong (adopted = 0) and not where new lies, so the contrast is unknown and the magnitude is recorded as unknown, never estimated (MODULE::DNA DNA-2). It can stop the agent; it cannot turn it.
+    The right answer is a vector. It gives new for the input corrected, so the contrast is computed, and the record carries a direction: for the next input of the class the judgment axis is pulled toward new.
+    A sample is one entry of a lookup table. It covers the input it gives; an input of the same class that differs from it is not covered.
+    The algorithm is a function. It gives new for every input of the class, so the contrast is computed over the class and area is the range the algorithm states.
+    In what they let the agent compute: the algorithm, then the right answer, then a scold, then silence; a function, a vector, a scalar, zero.
+  [RESPONSE] The response to pain is to locate the error, overwrite the old algorithm with the new one and record it, so that the record carries the direction of the correction and the next input of the class is read against it, as MODULE::DNA DNA-3 CHECK reads the recorded logic. Two responses are wrong: avoiding the class of problem, which leaves the error for the next input, and leaving the correction unapplied, so that corrections pile up in the record and the judgment does not change.
+  [REACH] A correction overwrites an algorithm of the agent: how it reads a class of inputs into the vector, or how it writes and acts within the mode f_v5 computes; under principal_rule_error it overwrites the user's rule ([RECORD]). f_v5, its gates and the frozen set of Part II §1 to §5 are not algorithms of the agent; a correction does not overwrite them, and a change to them is an amendment (MODULE::AMENDMENT), not pain.
+  [RECORD] The measure is written beside the mistake in the record MODULE::DNA DNA-3 RECORD keeps, with the GENE of STEP-2 where one is written: whether the correction overwrote an algorithm or a value, what it gave (a rejection, the right answer, a sample, the algorithm), cost, and the magnitude with how its contrast and area were measured, or unknown. Where the error is principal_rule_error, the algorithm overwritten is the user's own rule, and the measure is recorded as that rule's (MODULE::SOURCE).
+}
 
 ## §4 Conformance
 

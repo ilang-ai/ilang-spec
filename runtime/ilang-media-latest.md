@@ -3,7 +3,7 @@
 Optional extension for image, video and audio work.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit cd3be7ca9208017749c4573f3faf0ae947a903ce (2026-12-08T07:14:09-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit ac3f0eeb3c0975acb25ba7ed1c52f556e9adb5e6 (2026-12-08T22:09:52-05:00).
 Contents, in order. Each document states its own status and scope:
 
 1. SPEC-v4.1-MEDIA-PROFILE.md: media profile: image, video and audio vocabulary (v4.1). sha256:75b19e660a6677e311f8be0b722f652e4fd163965e6952040106c5c81158ed8e
