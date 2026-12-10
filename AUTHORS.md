@@ -199,7 +199,7 @@ T[15] ::FACT{key:track|value:running|since:T[1]|duration:27y|interruptions:0|con
 <p align="center">
   <a href="https://ilang.ai">ilang.ai</a> · 
   <a href="https://ilang.cn">ilang.cn</a> · 
-  <a href="https://research.ilang.ai">research.ilang.ai</a> · 
+  <a href="https://ilang.ai/research/">ilang.ai/research</a> · 
   <a href="https://eastsoft.com">eastsoft.com</a> · 
   <a href="https://cnwebmasters.com">cnwebmasters.com</a>
 </p>
