@@ -1,5 +1,5 @@
 # AUTHORS
-
+good!
 The iLang Protocol specification is authored by iLang Inc. and BRO (Claude). Formal citation metadata (CITATION.cff, Zenodo) lists iLang Inc. as sole author; this record credits both.
 
 This file is written in iLang Protocol v5.0 declaration syntax — the same protocol this repository specifies. It is both a record of authorship and a working demonstration of the format.
