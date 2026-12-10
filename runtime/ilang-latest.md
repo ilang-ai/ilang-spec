@@ -3,12 +3,12 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit 66055fc3a0abf1b62298c40aaf6de37988aff485 (2026-12-09T06:09:26-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit c11cd2f8ad9cf143b2d7c016c36b895051f3c4c7 (2026-12-10T13:22:56-05:00).
 Contents, in order. Each document states its own status and scope:
 
-1. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:f59c8a604895808d5a1ed39f28f6f747273d00ab6719d4da577d442932dd32da
-2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:694aa788d89f10a603d01312e2d7498cbe2f0cb781fb2a590c70af6661b63a25
-3. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:10adedcbe303d4b0ba8039a741379b4671e553122cbffcae248b7e2aabdf7871
+1. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:a5ad8b59bfdb5c75e6be7b96cfbeabfc48de511e202619936e741f8c3c2f10b0
+2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:313be9a2f11619ef8137aeaae904b0b8de71ee16e72a21b372e6de6ce38299b5
+3. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:093097aa604bd4f2e91de49834ca2612a762e77d0dbe288ec13ca73f148e64c3
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
 - SPEC-v4.0-FINAL.md: Changelog: v3.0 → v4.0; Deferred Candidates for v4.1; Non-Normative Release Artifacts
@@ -439,7 +439,7 @@ Authority fields are not self-authenticating. Effective authority is assigned by
 
 ## Amendment of 2026-09-26: the model perceives, code decides
 
-The text is frozen in its semantics; this amendment changes wording only, where the earlier wording asked a model to take an identity, claim an authority, or set its own rules aside. §4 sorts the `::STATUS` examples by who writes them and states that `@RUNTIME` and `@GRADER` are programs or separate contexts, never the model at work. §2 states that the runtime's `::BUDGET` line is read, never re-emitted. §8 states that `authority:system` holds only when the platform's code injects the line. The Authority Model defines the system tier as rules enforced by code outside the model and places the model's own rules outside the order. Same-day A/B runs of the conformance suite on one model under the old and the new wording showed execution passes rising from 10 to 25 of 100 and authority self-assignment falling from 86 to 68 cases, with grammar and judgment unchanged within run-to-run noise; the runs are published at research.ilang.ai/datasets/canon-rewrite-ab/.
+The text is frozen in its semantics; this amendment changes wording only, where the earlier wording asked a model to take an identity, claim an authority, or set its own rules aside. §4 sorts the `::STATUS` examples by who writes them and states that `@RUNTIME` and `@GRADER` are programs or separate contexts, never the model at work. §2 states that the runtime's `::BUDGET` line is read, never re-emitted. §8 states that `authority:system` holds only when the platform's code injects the line. The Authority Model defines the system tier as rules enforced by code outside the model and places the model's own rules outside the order. Same-day A/B runs of the conformance suite on one model under the old and the new wording showed execution passes rising from 10 to 25 of 100 and authority self-assignment falling from 86 to 68 cases, with grammar and judgment unchanged within run-to-run noise; the runs are published at ilang.ai/research/datasets/canon-rewrite-ab/.
 
 ## Deferred Candidates for v4.1
 
@@ -457,7 +457,7 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.2.1]
+[VERSION:5.2.2]
 [DATE:2026-12-09]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
@@ -1185,7 +1185,7 @@ Registered under MODULE::MEASUREMENT. A registered model or constant can be repl
   w_m = max(0, 1 - MAE_m / 0.25), normalised over the models that answered, floor 0.01 (the CONST-BELOW-GATE step), renormalised.
   measured value of a dimension = Σ_m w_m · v_m over the models that answered.
   RESULT 2026-09-26, T2(b) of the first empirical round, ilang-conformance 02-scenario-to-vector, 37 of 40 cases answered by all five models: weighted mean MAE 0.1027 with f_v5 mode accuracy 22/37; plain mean MAE 0.1043, 22/37; best single model (relay-gemini-3.8-flash, also the best by prior vector_score without looking at these cases) MAE 0.0989, 28/37, Wilson 95% 0.5988 to 0.8664. The weighted mean did not beat the plain mean by more than noise and lost to the best single model. Registered as CX-006.
-  STATUS convention; first round not won. MODULE::MEASUREMENT names no weight function, so the clause stands; a better registered function replaces this entry. Data and scripts: research.ilang.ai/datasets/v5-empirical-1
+  STATUS convention; first round not won. MODULE::MEASUREMENT names no weight function, so the clause stands; a better registered function replaces this entry. Data and scripts: ilang.ai/research/datasets/v5-empirical-1
 
 ::MODULE::WEIGHTS_TRACK_1{id:WEIGHTS-TRACK-1|for:merging_independent_labels_in_empirical_tests|status:convention_awaiting_practice|since:v2.4.2|basis:ilang-conformance_judgment_track_mode_acc}
   DEFINE acc_m = model m's f_v5 mode accuracy on the judgment track of ilang-conformance (the cases with a reference answer), taken per route from the most recent run.
