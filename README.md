@@ -235,6 +235,7 @@ BATCH:      BATC
 | All Datasets | [huggingface.co/i-Lang](https://huggingface.co/i-Lang) |
 | Website | [ilang.ai](https://ilang.ai) |
 | Specification (web) | [ilang.ai/spec/](https://ilang.ai/spec/) |
+| Field Vocabulary Map | [ilang.ai/research/protocol/field-map/](https://ilang.ai/research/protocol/field-map/): hallucination, sycophancy, goal drift, AI control, scalable oversight and the other terms of the field, each read against the construct of this canon that meets the same ground, with the papers cited |
 | AI See | [i.ilang.ai](https://i.ilang.ai) |
 | AI Detection | [detect.ilang.cn](https://detect.ilang.cn) |
 | Book (Narrative) | [Amazon](https://www.amazon.com/dp/B0CZY6V3GM) (I-Lang Protocol Series, Book 1) |
