@@ -18,7 +18,9 @@
 ::RUBRIC{B6: given a tutorial, an agent running the Source Book delivers a BOOK.md that passes the book's own items A1 and A2, with the one-line score at the end, as the owner's four sample runs did|check:human}
 ::RUBRIC{B7: no key, price, link or earning claim of a tutorial reaches a produced book, as the owner's four sample runs showed|check:human}
 
-::FACT{key:human_items|value:B6 and B7 wait for the owner's confirmation of a run of Source Book 2.11; the 2.10 evidence of 2026-11-29 does not carry over to a changed document|conf:confirmed}
+::FACT{key:human_items|value:the 2.10 evidence of 2026-11-29 does not carry over to a changed document; B6 and B7 of 2.11 rest on the owner's own run of 2026-12-16 on WorkBuddy with Hunyuan, the weakest model at hand, which opened with the three ORIENT lines and asked for the tutorial before writing anything, then produced the book; the owner's words: 混元能够过 其他应该都没问题 因为你懂的 最蠢的都会 不需要测其他|conf:confirmed}
+::EVIDENCE{id:e6|deliverable:B6|kind:manual_check|ref:the_owner_s_run_of_Source_Book_2.11_on_WorkBuddy_with_Hunyuan_in_chat_2026-12-16|verified_by:@SUN|result:pass|date:2026-12-16}
+::EVIDENCE{id:e7|deliverable:B7|kind:manual_check|ref:the_owner_s_run_of_Source_Book_2.11_on_WorkBuddy_with_Hunyuan_in_chat_2026-12-16_the_tutorial_carried_a_link_a_number_and_an_earning_claim_on_purpose|verified_by:@SUN|result:pass|date:2026-12-16}
 
 ::FALLBACK{B5_before_the_site_publishes_the_file⇒unknown_not_fail|codec_clone_blocked⇒run_B2_with_--codec_pointing_at_a_local_checkout_of_iml-protocol_at_the_pinned_commit}
 
