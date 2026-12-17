@@ -1,7 +1,7 @@
 ::ILANG::v5.0::ENGINEERING_BOOK
 [TYPE:engineering_book]
 [ID:METHOD-TO-BOOK-MOTHER]
-[VERSION:2.12]
+[VERSION:2.13]
 [DATE:2026-12-17]
 [LANG:en]
 
@@ -50,7 +50,7 @@
   [STEP] 3 the actions as STEP lines in HOW, one verb one target what to expect, at most eight; what a human would click or fill the agent does, stopping only to decide authorize pay
   [STEP] 4 acceptance as RUBRIC items with a check of kind status count json links file cmd or human
   [STEP] 5 copy the shape of this document, plus HOW and a six line REPORT that ends with the score line; tags only STEP CHECK NOTE LINE FORMAT IF THEN; plain ASCII, no arrows or symbols
-  [STEP] 6 check: ORIENT names what HOW will write touch and cost, HOW as a whole and each STEP of it serve the OBJECTIVE target, first and last line are the marker, English only, no link except a source url in a RULE or RUBRIC, no earning word, no number outside a STEP index a FILL_ or a sourced RULE, within FILL_MAX_CHARS
+  [STEP] 6 check: ORIENT names what HOW will write touch and cost, the book carries the pushback RULE, HOW as a whole and each STEP of it serve the OBJECTIVE target, first and last line are the marker, English only, no link except a source url in a RULE or RUBRIC, no earning word, no number outside a STEP index a FILL_ or a sourced RULE, within FILL_MAX_CHARS
   [STEP] 7 save the book as BOOK.md in FILL_FOLDER and run RUBRIC A1 and A2 there; an error: fix the book and run again
 
 ::MODULE{DELIVER|title:how to send}
