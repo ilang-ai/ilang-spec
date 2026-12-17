@@ -3,11 +3,11 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit fb1eac81c256c381084bf680f223aab011895b95 (2026-12-16T22:10:02-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit c24237bed6519f6826beefc44a1b6f518c0f6b6c (2026-12-17T01:19:05-05:00).
 Contents, in order. Each document states its own status and scope:
 
 1. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:a5ad8b59bfdb5c75e6be7b96cfbeabfc48de511e202619936e741f8c3c2f10b0
-2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:02f75d89422ff43e4430227f7792b3b38e147e5cbc3110900e7c66289b164ae0
+2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:4c17398f0f4d74058a6a0a3d4f85d3bc37977972b348f23dc69e9c795eb3734a
 3. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:093097aa604bd4f2e91de49834ca2612a762e77d0dbe288ec13ca73f148e64c3
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
@@ -457,7 +457,7 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.2.5]
+[VERSION:5.2.6]
 [DATE:2026-12-17]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
