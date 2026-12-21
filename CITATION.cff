@@ -26,8 +26,8 @@ identifiers:
 repository-code: "https://github.com/ilang-ai/ilang-spec"
 url: "https://ilang.ai"
 license: MIT
-version: "5.2.6"
-date-released: 2026-12-17
+version: "5.2.7"
+date-released: 2026-12-21
 keywords:
   - AI communication protocol
   - human-AI interaction
