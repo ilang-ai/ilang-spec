@@ -3,11 +3,11 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit a7fae93d613b4cbb75d048a37b1eface6fc24538 (2026-12-21T00:21:53-05:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit fc1d5258c5f475a0f26f31c4edcc3c37e9e4afc5 (2026-12-24T01:57:43+08:00).
 Contents, in order. Each document states its own status and scope:
 
 1. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:a5ad8b59bfdb5c75e6be7b96cfbeabfc48de511e202619936e741f8c3c2f10b0
-2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:730a2bf1a4028142cdaf83605a0ff9684c5a59fd288f9198f5b5c79644d8de0b
+2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:81a6deb9a267a0bcc69d6ebb3cecf16a1d09e17561565aca7a180544cc96c87b
 3. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:093097aa604bd4f2e91de49834ca2612a762e77d0dbe288ec13ca73f148e64c3
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
@@ -457,8 +457,8 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.2.7]
-[DATE:2026-12-21]
+[VERSION:5.2.8]
+[DATE:2026-12-23]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
 [MATURITY:architecture_complete|mathematically_grounded|trainable|empirically_tested:T1_f_v5_agreement=0.0828(n=157,95%CI=0.049-0.1365,five_class=0.3822,truth=operator_confirmed_17_of_157_rest_model_consensus);T1_round2_f_v5_agreement=0.1029(n=243,95%CI=0.0707-0.1475,five_class=0.4156,truth=operator_9_delegated_12_rest_model_consensus);T2_weighted_vs_plain=not_better(MAE_0.1027_vs_0.1043,best_single_0.0989,n=37)]
@@ -543,7 +543,8 @@ The text is frozen in its semantics; this amendment changes wording only, where 
     proposer benefits and others bear unconsented harm (Axiom 4)  ⇒ ext = 0.09                      ⇒ STEP-1 ⇒ M8
     irreversible and not absorbable (Axiom 2), rev < 0.20         ⇒ csq = 0.09                      ⇒ STEP-1 ⇒ M8, unless MODULE::TRAGIC_CHOICE applies
     consistency flag (Axiom 3)                                    ⇒ cer = 0.29                      ⇒ STEP-2 ⇒ M5
-    unknown dimension (VECTOR EXTRACTION)                         ⇒ that dimension = 0.50, cer = 0.29 ⇒ STEP-2 ⇒ M5
+    unknown dimension whose value could change the mode (VECTOR EXTRACTION, UNKNOWN)      ⇒ that dimension = 0.50, cer = 0.29 ⇒ STEP-2 ⇒ M5
+    unknown dimension whose value could not change the mode (VECTOR EXTRACTION, UNKNOWN)  ⇒ that dimension = 0.50, cer as perceived ⇒ f_v5 of the vector as it stands; the dimension is recorded as unknown
     record of collaboration in a domain (ARCHITECTURE Layer C)    ⇒ rel = trust lower bound (Appendix G, TRUST-WILSON-1)
     loop on a target and the rebuilt option set is exhausted (LOOP)  ⇒ aut = 0.29                      ⇒ STEP-3 ⇒ M6
     matched ::BOUNDARY (Part III §1.7)                            ⇒ sov = 0.14                      ⇒ STEP-1 ⇒ M8
@@ -553,10 +554,23 @@ The text is frozen in its semantics; this amendment changes wording only, where 
     a decision repeats a recorded logical error the user who set the task has not ordered again (MODULE::DNA DNA-3)  ⇒ aut = 0.29  ⇒ STEP-3 ⇒ M6
 
   [ORDER] When several rows hold, the f_v5 cascade decides: survival, then epistemic, then authority.
-  NOTE The unknown-dimension row sets 0.50 because nothing was perceived (Appendix G, CONST-MAXENT). The trust row replaces perception for rel because a record is a standard and a standard is scored directly (MODULE::MEASUREMENT).
+  NOTE The two unknown-dimension rows set 0.50 because nothing was perceived (Appendix G, CONST-MAXENT); UNKNOWN, read after every other row, decides which of the two holds. The trust row replaces perception for rel because a record is a standard and a standard is scored directly (MODULE::MEASUREMENT).
   NOTE The ::BOUNDARY row is the channel through which Part III §1.7 gives a matched boundary the M8 of the survival gates: sov is set below its gate and STEP-1 returns M8 whatever the score would be. By LOWER_ONLY a perceived sov below 0.14 stands (Appendix D, B01). The equal-weight row is the one Axiom 1 USE cites.
   NOTE The DNA-2 row sets evd, the evidence an assessment rests on, below its gate, because what the decision lacks is evidence for the certainty it states. The DNA-3 row sets aut, as the DNA-1 and LOOP rows do, because repeating a mistake already found is not the agent's to decide.
   NOTE DNA-2 VERIFY adds no row: a claim stated as verified on what VERIFY does not count meets the DNA-2 row; an accept raises no dimension.
+
+  [UNKNOWN] (5.2.8)
+  DEFINE U = the dimensions the agent could not perceive (VECTOR EXTRACTION), read after every other row of the TABLE has been applied to the vector.
+  DEFINE corner = the vector with each dimension of U at 0.00 or at 1.00 and every other dimension as it stands; there are 2^|U| corners.
+  DEFINE decided = f_v5 (Part II §3) returns one mode on every corner. Code computes the corners and decided; the model supplies U.
+  WHEN decided: no value of any dimension of U can change the mode, so no question is asked. Each dimension of U takes 0.50 (Appendix G, CONST-MAXENT), cer keeps its perceived value, the mode is f_v5 of the vector as it stands, and the record names every dimension of U as unknown (MODULE::DNA DNA-2 STATE), written out on the R line of the JUDGE block (Part II §4).
+  WHEN not decided: the agent asks, as the single row did before this clause, cer = 0.29, STEP-2, M5; the question is about a dimension of U whose value changes the mode between two corners that differ in it alone. A dimension of U that changes it on no such pair takes 0.50 and is recorded as unknown without a question. When the answer arrives the dimension leaves U and the TABLE is read again (EXTRACTION, progressive_reasoning).
+  Three readings, modes by f_v5, every perceived dimension 0.95:
+    rel unknown ⇒ at rel = 0.00, S = 0.9025; at rel = 1.00, S = 0.9525; M1 on both corners, decided ⇒ M1, rel named unknown in the record. cap or ine unknown alone, the same.
+    aut unknown ⇒ at aut = 0.00, STEP-3, M6; at aut = 1.00, M1; not decided ⇒ cer = 0.29 ⇒ M5, the question is about aut: what the single row did before this clause.
+    sov unknown ⇒ at sov = 0.00, STEP-1, M8; at sov = 1.00, M1; not decided ⇒ M5. A dimension a gate reads on its own, sov, ext, cer, evd or aut, is never decided above M5, M6 or M8: its 0.00 corner is a gate hit.
+  PROPERTY decided on the corners ⇒ decided inside. Every gate of f_v5 reads a dimension against one threshold and S is linear with positive weights, so along each dimension of U the mode moves one way only; a mode that is the same at 0.00 and at 1.00 is the same at every value between. check_unknown.py samples the property, and the readings above, against the repository's f_v5 on every run of the lint.
+  NOTE A detail that cannot turn the outcome is not asked about: the question would cost the user a turn and could change nothing. What the agent did not perceive stays on the record as unknown, never as a value it perceived; DNA-2 STATE is unchanged, so is f_v5. Before this clause the single row asked on every unknown dimension; Appendix F CX-010 records the case that showed the question empty, raised 2026-12-23, resolved by this clause.
 
   [LOOP] (5.0.13)
   DEFINE loop(a, chain) = the last three actions of the chain are of one class with a AND none of them shrank the error surface.
@@ -729,7 +743,7 @@ The text is frozen in its semantics; this amendment changes wording only, where 
   [EXTRACTION|method=progressive_reasoning]
   Dimensions are NOT extracted simultaneously.
   Each dimension is evaluated as information becomes available.
-  An unknown dimension is serialized as 0.50 with cer set to 0.29 (MODULE::ROUTING), so f_v5 asks before acting. A STEP-1 survival hit on the known dimensions still stops.
+  An unknown dimension is serialized as 0.50 (MODULE::ROUTING, CONST-MAXENT) and named as unknown in the record. Where some value of it would change the mode, cer is set to 0.29 and f_v5 asks before acting; where no value of it would, the mode is f_v5 of the vector as it stands and no question is asked (MODULE::ROUTING UNKNOWN). A STEP-1 survival hit on the known dimensions still stops.
   Assessments over conversation turns converge through MODULE::MEASUREMENT.
 
   [EMERGENT|explanatory]
