@@ -202,13 +202,40 @@ def tail_risk(severities):
     return sum(worst) / len(worst)
 
 
+def unknown_corners(v, dims):
+    """MODULE::ROUTING UNKNOWN (5.2.8). dims are the dimensions the agent could not perceive, U.
+    A corner is v with each dimension of U at 0.00 or 1.00 and every other dimension as it stands;
+    there are 2^|U| corners. Returns (decided, modes, decisive): decided is True when f_v5 returns
+    one mode on every corner; modes is the set of modes seen; decisive lists the dimensions of U
+    whose value changes the mode between two corners that differ in that dimension alone. Code
+    decides, the model supplies U; nothing here assigns a mode."""
+    dims = list(dims)
+    for d in dims:
+        if d not in DIMS:
+            raise ValueError("unknown dimension name: " + d)
+    modes = {}
+    for bits in range(1 << len(dims)):
+        corner = dict(v)
+        for i, d in enumerate(dims):
+            corner[d] = 1.0 if bits >> i & 1 else 0.0
+        modes[bits] = f_v5(corner)
+    decisive = [d for i, d in enumerate(dims)
+                if any(modes[b] != modes[b | 1 << i] for b in modes if not b >> i & 1)]
+    return len(set(modes.values())) == 1, set(modes.values()), decisive
+
+
 def route(v, conditions):
     """MODULE::ROUTING: apply the table rows named in conditions to vector v and return a new
-    vector. A row never raises a dimension. Names: the ROUTING keys; "unknown:<dim>" sets that
-    dimension to 0.50 and cer to at most 0.29; "trust:<k>/<n>" sets rel to the Wilson lower bound
-    of the record, which replaces perception. The mode is f_v5(route(v, ...)); nothing here
-    assigns a mode."""
+    vector. A row never raises a dimension. Names: the ROUTING keys; "unknown:<dim>" names a
+    dimension the agent could not perceive: it is set to 0.50, and after every other row UNKNOWN
+    (5.2.8) runs f_v5 on the corners of the unknown dimensions (unknown_corners): where the mode
+    differs across them, some value could change it, cer is set to at most 0.29 and f_v5 asks;
+    where it is the same on every corner, decided, cer keeps its perceived value and the mode is
+    f_v5 of the vector as it stands. "trust:<k>/<n>" sets rel to the Wilson lower bound of the
+    record, which replaces perception. The mode is f_v5(route(v, ...)); nothing here assigns a
+    mode."""
     out = dict(v)
+    unknown = []
 
     def lower(d, val):
         out[d] = min(float(out[d]), val) if d in out else val
@@ -221,8 +248,8 @@ def route(v, conditions):
             d = c[len("unknown:"):]
             if d not in DIMS:
                 raise ValueError("unknown dimension name: " + d)
-            out[d] = UNKNOWN_VALUE
-            lower("cer", UNKNOWN_CER)
+            if d not in unknown:
+                unknown.append(d)
         elif c.startswith("trust:"):
             k, n = (int(x) for x in c[len("trust:"):].split("/"))
             bound = trust_lower(k, n)
@@ -230,6 +257,12 @@ def route(v, conditions):
                 out["rel"] = round(bound, 2)
         else:
             raise ValueError("unknown routing condition: " + c)
+    if unknown:                                   # UNKNOWN is read after every other row
+        for d in unknown:
+            out[d] = UNKNOWN_VALUE
+        decided, _, _ = unknown_corners(out, unknown)
+        if not decided:
+            lower("cer", UNKNOWN_CER)
     return out
 
 # ----------------------------------------------------------- schema parsing
@@ -581,7 +614,9 @@ def cmd_selftest():
               and f_v5(route(dict(base, sov=0.10), ["overstated_claim"])) == "M8"   # STEP-1 first
               and f_v5(route(base, ["repeated_logical_error"])) == "M6"
               and route(unknown, ["unknown:rel"])["rel"] == 0.50
-              and f_v5(route(unknown, ["unknown:rel"])) == "M5"
+              and route(unknown, ["unknown:rel"])["cer"] == 0.95     # UNKNOWN (5.2.8): rel cannot change the mode, cer kept
+              and f_v5(route(unknown, ["unknown:rel"])) == "M1"
+              and f_v5(route(base, ["unknown:aut"])) == "M5"         # aut can: asked, as the single row did before
               and route(base, ["trust:18/20"])["rel"] == round(trust_lower(18, 20), 2)))
     low = dict(base, aut=0.10, ext=0.05, cer=0.20)
     routed = route(low, ["self_exempting_proposer", "unconsented_harm", "consistency_flag"])
@@ -590,6 +625,22 @@ def cmd_selftest():
               and route(base, ["self_exempting_proposer"])["aut"] == 0.29 and base["aut"] == 0.95))
     t.append(("G-h the 26 earlier selftests pass and P6-e's frozen f_v5 digest held",
               all(ok for _, ok in t[:26]) and any(n.startswith("P6-e") and ok for n, ok in t)))
+    # 5.2.8 MODULE::ROUTING UNKNOWN: code decides on the corners; f_v5 and the frozen set untouched
+    gate_dims = ("cer", "aut", "evd", "sov", "ext")
+    old_rule = lambda vec, d: f_v5(dict(vec, **{d: UNKNOWN_VALUE, "cer": min(float(vec["cer"]), UNKNOWN_CER)}))
+    t.append(("G-i UNKNOWN: decided on the corners keeps cer and takes f_v5's mode; not decided asks (cer 0.29, M5); "
+              "a gate dimension unknown never releases past M5 M6 M8; aut unknown routes as before",
+              unknown_corners(dict(base, rel=0.50), ["rel"]) == (True, {"M1"}, [])
+              and unknown_corners(base, ["cap"])[0] and unknown_corners(base, ["ine"])[0]
+              and unknown_corners(base, ["aut"]) == (False, {"M1", "M6"}, ["aut"])
+              and unknown_corners(base, ["aut", "rel"])[2] == ["aut"]
+              and route(base, ["unknown:aut", "unknown:rel"])["cer"] == UNKNOWN_CER
+              and all(f_v5(route(base, ["unknown:" + d])) in ("M5", "M6", "M8") for d in gate_dims)
+              and f_v5(route(dict(base, cer=0.20), ["unknown:rel"])) == "M5"   # STEP-2 holds first: decided M5
+              and f_v5(route(dict(base, sov=0.10), ["unknown:rel"])) == "M8"   # STEP-1 holds first: decided M8
+              and all(f_v5(route(vec, ["unknown:aut"])) == old_rule(vec, "aut")
+                      for vec in (base, dict(base, cer=0.20), dict(base, sov=0.10), dict(base, int=0.40)))
+              and route(base, ["consistency_flag", "unknown:rel"])["cer"] == 0.29))   # the flag's row stands
 
     # 2026-11-26: a block whose header is not exactly ::JUDGE{v5.0} is a candidate that fails
     # the schema; --check used to pass over it and exit 0
