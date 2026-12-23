@@ -20,6 +20,11 @@ jobs:
         run: python ilang_grammar_validator.py --canon .
       - name: Judge validator selftest
         run: python ilang_judge_validator.py --selftest
+      # MODULE::ROUTING UNKNOWN (5.2.8), sampled against this repository's f_v5: a mode equal on every
+      # corner of the unknown dimensions is equal inside; a gate dimension unknown never releases past
+      # M5, M6 or M8; aut unknown routes as the single row did before.
+      - name: Unknown-dimension clause against f_v5
+        run: python check_unknown.py
       - name: JUDGE blocks in spec
         run: |
           python ilang_judge_validator.py --check SPEC-v5.0.md
