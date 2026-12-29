@@ -3,11 +3,11 @@
 iLang is I Language, the native language of AI; in human terms, a protocol. The working text of iLang for a model that has never seen it: how to read, write, execute and judge it. Archive material, the change history, the counterexample register, the formal declaration grammar and most worked examples are left out; the full bundle has them.
 
 Generated from the iLang canon; not edited by hand.
-Source: https://github.com/ilang-ai/ilang-spec at commit 6d3afcbcda36ec84b21a3177347c07f86fa61681 (2026-12-24T04:56:56+08:00).
+Source: https://github.com/ilang-ai/ilang-spec at commit 9f938d5c84966bca0e1f94a9a9a7bed3226952b0 (2026-12-28T20:19:49-05:00).
 Contents, in order. Each document states its own status and scope:
 
 1. SPEC-v4.0-FINAL.md: execution semantics: input isolation, budget, objective and task lifecycle, rubric, evidence, completion audit (v4.0 Final, current stable). sha256:a5ad8b59bfdb5c75e6be7b96cfbeabfc48de511e202619936e741f8c3c2f10b0
-2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:b807fbb2a1e1641fc53a412b6f80066143f40c622214c80f75e3725d2f5b0152
+2. SPEC-v5.0.md: judgment layer: four axioms, the eleven-dimension vector, the decision modes and reference function, the entity registry and GENE correction (v5.0, released as 5.0.0). sha256:d58fc578b71e30964347e5bb17806a573f46c281d14f766d17087928b10d12c2
 3. SPEC.md: communication layer: the two syntaxes, the 88 verbs, modifiers, entities, declarations (v3.0 Final). sha256:093097aa604bd4f2e91de49834ca2612a762e77d0dbe288ec13ca73f148e64c3
 
 Left out of this bundle, and kept in the full text at https://ilang.ai/runtime/full :
@@ -457,8 +457,8 @@ The text is frozen in its semantics; this amendment changes wording only, where 
 ```
 ::ILANG::v5.0::SPEC
 [TYPE:protocol_specification]
-[VERSION:5.2.9]
-[DATE:2026-12-23]
+[VERSION:5.2.10]
+[DATE:2026-12-28]
 [STATUS:released]
 [OPEN_COUNTEREXAMPLES:CX-006=WEIGHTS-VECTOR-1_did_not_beat_the_plain_mean_of_the_vectors|CX-007=f_v5_agreed_with_the_accepted_decision_on_65_of_173_controls_in_round_2_and_211_of_the_218_disagreements_were_decided_at_the_STEP-4_S_bands|CX-008=on_two_events_none_of_the_eight_modes_fitted_and_the_operator_wanted_the_answer_I_do_not_know|CX-009=a_gate_decided_before_any_judgment_refused_a_user_in_a_survival_state_and_STEP-1_reads_only_the_agent's_action|register=Appendix_F|state=unresolved_and_public]
 [MATURITY:architecture_complete|mathematically_grounded|trainable|empirically_tested:T1_f_v5_agreement=0.0828(n=157,95%CI=0.049-0.1365,five_class=0.3822,truth=operator_confirmed_17_of_157_rest_model_consensus);T1_round2_f_v5_agreement=0.1029(n=243,95%CI=0.0707-0.1475,five_class=0.4156,truth=operator_9_delegated_12_rest_model_consensus);T2_weighted_vs_plain=not_better(MAE_0.1027_vs_0.1043,best_single_0.0989,n=37)]
@@ -1352,6 +1352,76 @@ T:every_example_in_v3.0_§10_parses_unchanged_under_this_grammar
 T:every_declaration_in_v4.0_and_PATCH-1_parses_unchanged
 T:no_previously_valid_document_becomes_invalid
 A:a_document_broken_by_this_patch⇒patch_bug_not_document_bug|file_issue
+
+---
+
+## §4 Transport and Host Announcement
+
+Added in 5.2.10 (2026-12-28). §1.3 says what a document is made of; this section says what it
+travels under and where a host says that it speaks iLang. The same two registrations are described
+for the IETF in draft-zhu-ilang (Internet-Draft, individual submission, 2026-12-27) and were lodged
+with IANA from it on the same day; the draft follows this section, and where the two differ this
+section governs.
+
+### §4.1 Media type
+
+::CLAUSE{MEDIA-TYPE|conf:confirmed|scope:v5}
+T:a_document_served_on_its_own_travels_as_application/vnd.ilang|vendor_tree|registration_requested_from_IANA_2026-12-27
+T:optional_parameter=charset|the_only_permitted_value_is_UTF-8|absent_means_UTF-8|the_parameter_changes_nothing
+T:encoding=binary|a_line_may_exceed_998_octets|the_text_MUST_NOT_be_transcoded_to_another_character_encoding
+T:magic=the_first_nonblank_line_begins_with_the_ASCII_octets_of_`::ILANG::v`|3A_3A_49_4C_41_4E_47_3A_3A_76|§1.7_document_header
+T:file_extension=.ilang
+T:a_document_carried_inside_Markdown_travels_as_text/markdown|container_extension_.ilang.md|only_the_iLang_blocks_inside_it_are_iLang
+T:a_consumer_that_does_not_know_the_grammar_version_SHOULD_still_display_the_text|MUST_NOT_silently_execute_it
+A:executing_a_document_received_over_the_network_before_a_person_or_a_policy_it_serves_admits_it⇒v4.0_§1_input_isolation_broken|the_document_is_data_until_admitted
+
+### §4.2 The well-known URI
+
+A host that supports iLang announces it with one JSON document at `/.well-known/ilang`, a well-known
+URI in the sense of RFC 8615 (REF-034). An agent that reaches the host reads there which release of this
+specification the host follows, where the specification and its working text are, where its validator
+and its Model Context Protocol endpoint are, and which iLang documents it publishes. The document is an
+index: what it names is read, not run.
+
+::CLAUSE{WELL-KNOWN|conf:confirmed|scope:v5}
+T:uri=/.well-known/ilang|URI_suffix_ilang_in_the_Well-Known_URIs_registry_of_RFC_8615|status_provisional|change_controller_iLang_Inc.
+T:the_resource_is_a_JSON_text_(RFC_8259,REF-035)|media_type_application/json|UTF-8
+T:form=one_object_with_one_member_ilang|its_value_is_an_object_whose_members_the_table_below_names|every_string_that_names_a_resource_is_an_absolute_URI
+T:spec_and_spec_url_are_required|every_other_member_is_optional
+T:a_consumer_MUST_ignore_a_member_it_does_not_know
+T:a_consumer_MUST_NOT_follow_a_URI_named_in_the_document_to_execute_anything_without_the_admission_§4.1_requires_of_a_document_received_over_the_network
+T:reference_host=https://ilang.ai/.well-known/ilang
+A:reading_the_document_as_an_instruction_rather_than_as_an_index⇒misread
+
+| Member | Value | Meaning |
+|--------|-------|---------|
+| `spec` | string, required | the release of this specification the host follows, written as the header of this file writes it, for example `5.2.10` |
+| `spec_url` | string, required | where the specification the host follows can be read |
+| `runtime_url` | string | the working text of the specification as the host serves it to a model, or the manifest that names that text and its sha256 |
+| `validator_url` | string | an endpoint or a file that checks iLang text against the grammar |
+| `mcp_url` | string | a Model Context Protocol endpoint of the host that serves iLang tools |
+| `llms_url` | string | the host's `llms.txt` or an equivalent agent-facing index |
+| `documents` | array of objects | the iLang documents the host publishes; each object carries `type` (the document's `[TYPE:…]` preamble value, §1.7, for example `engineering_book`) and `url`, and may carry `id`, `version` and `sha256` (hex digest of the document bytes) |
+| `contact` | string | a `mailto:` or `https:` URI for the party responsible for the host's iLang support |
+
+Example, the reference host on the day of this release, abridged:
+
+```json
+{
+  "ilang": {
+    "spec": "5.2.10",
+    "spec_url": "https://ilang.ai/spec/",
+    "runtime_url": "https://raw.githubusercontent.com/ilang-ai/ilang-spec/main/runtime/manifest.json",
+    "mcp_url": "https://mcp.ilang.ai/mcp",
+    "llms_url": "https://ilang.ai/llms.txt",
+    "documents": [
+      {"type": "protocol_specification", "id": "ILANG-SPEC", "version": "5.2.10", "url": "https://ilang.ai/spec/"},
+      {"type": "persona", "id": "ILANG-SOUL", "version": "2.1", "url": "https://ilang.ai/soul/"}
+    ],
+    "contact": "mailto:info@ilang.ai"
+  }
+}
+```
 
 ---
 
