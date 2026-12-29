@@ -416,3 +416,19 @@ references:
     year: 2023
     doi: "10.48550/arXiv.2303.15435"
     notes: "related not endorsement; products/media-chain RULE::seal"
+  - type: standard
+    title: "Well-Known Uniform Resource Identifiers (URIs)"
+    authors:
+      - family-names: "Nottingham"
+        given-names: "M."
+    year: 2019
+    doi: "10.17487/RFC8615"
+    notes: "instrument; Part III §4.2 WELL-KNOWN"
+  - type: standard
+    title: "The JavaScript Object Notation (JSON) Data Interchange Format"
+    authors:
+      - family-names: "Bray"
+        given-names: "T."
+    year: 2017
+    doi: "10.17487/RFC8259"
+    notes: "instrument; Part III §4.2 WELL-KNOWN"

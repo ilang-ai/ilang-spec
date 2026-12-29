@@ -251,6 +251,18 @@
       "relation": "references",
       "resource_type": "publication-preprint",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.17487/RFC8615",
+      "relation": "references",
+      "resource_type": "publication-other",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.17487/RFC8259",
+      "relation": "references",
+      "resource_type": "publication-other",
+      "scheme": "doi"
     }
   ],
   "language": "eng",
@@ -287,6 +299,8 @@
     "Tolosana, R., Vera-Rodriguez, R., Fierrez, J., Morales, A., Ortega-Garcia, J. (2020). Deepfakes and beyond: a survey of face manipulation and fake detection. Information Fusion, 64, 131-148. https://doi.org/10.1016/j.inffus.2020.06.014",
     "Dathathri, S., See, A., Ghaisas, S., et al. (2024). Scalable watermarking for identifying large language model outputs. Nature, 634, 818-823. https://doi.org/10.1038/s41586-024-08025-4",
     "Wen, Y., Kirchenbauer, J., Geiping, J., Goldstein, T. (2023). Tree-Ring watermarks: fingerprints for diffusion images that are invisible and robust. Advances in Neural Information Processing Systems 36; arXiv:2305.20030. https://doi.org/10.48550/arXiv.2305.20030",
-    "Fernandez, P., Couairon, G., Jégou, H., Douze, M., Furon, T. (2023). The Stable Signature: rooting watermarks in latent diffusion models. Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 22466-22477; arXiv:2303.15435. https://doi.org/10.48550/arXiv.2303.15435"
+    "Fernandez, P., Couairon, G., Jégou, H., Douze, M., Furon, T. (2023). The Stable Signature: rooting watermarks in latent diffusion models. Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 22466-22477; arXiv:2303.15435. https://doi.org/10.48550/arXiv.2303.15435",
+    "Nottingham, M. (2019). Well-Known Uniform Resource Identifiers (URIs). RFC 8615, IETF. https://doi.org/10.17487/RFC8615",
+    "Bray, T. (Ed.) (2017). The JavaScript Object Notation (JSON) Data Interchange Format. RFC 8259, STD 90, IETF. https://doi.org/10.17487/RFC8259"
   ]
 }
